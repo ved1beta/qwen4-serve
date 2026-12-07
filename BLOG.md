@@ -235,8 +235,7 @@ them up and divide by 300 s:
     prefill tok/s = all prompt tokens of the requests sent / 300 s
     decode tok/s  = all output tokens of the requests sent / 300 s
 
-The average prompt is about 2,500 tokens (90% at ~1k, 10% at ~16k) against 300 output tokens. So every second of
-serving carries roughly 8.5 prompt tokens for every token generated.
+The average prompt is about 2,500 tokens (90% at ~1k, 10% at ~16k) against 300 output tokens. So the GPU reads 8 to 9 prompt tokens for every token it generates.
 
 | Config | Best rate | Prefill tok/s | Decode tok/s |
 |---|---|---|---|
@@ -245,7 +244,7 @@ serving carries roughly 8.5 prompt tokens for every token generated.
 | SGLang tuned | 7 req/s | 18,122 | 2,077 |
 | vLLM tuned | 10 req/s | 26,220 | 2,947 |
 
-(Seed 0; seed 1 is within 4%.) The two defaults show the same numbers because, at the same rate and seed, every
+(Seed 0; seed 1 is within 5%.) The two defaults show the same numbers because, at the same rate and seed, every
 engine gets exactly the same requests. These columns say how much work arrived. What differs between engines is
 whether they kept up within the latency limits.
 
@@ -264,8 +263,14 @@ batch of requests divided by the time per step.
 - I left out decode for vLLM's defaults: that profile ran on random-token prompts, which make MoE decode look faster
   than it is (see "Real text, not random tokens" above).
 - The batch-192 numbers count only GPU kernel time, so they are a ceiling, not what a client sees.
+- These come from single-prompt timings, so TTFT also includes tokenizing, scheduling and one decode step. Short
+  prompts prefill less efficiently (a 512-token prompt runs at about 16k tok/s on vLLM), so the true prefill share
+  under load is, if anything, a bit higher than the estimate below.
 - vLLM's best config adds speculative decoding on top. Each step then produces 2.26 tokens per request instead of
   one, so its real decode rate is well above these.
+
+I cross-checked the under-load numbers against each server's own logs. SGLang's count of prompt tokens it prefilled
+matches the client exactly. vLLM's own throughput log matches within 0.1%.
 
 ### Putting the two together
 
