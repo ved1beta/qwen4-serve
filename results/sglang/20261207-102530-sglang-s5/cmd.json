@@ -1,0 +1,28 @@
+{
+  "cmd": [
+    "python3",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "Qwen/Qwen4-35B-A3B-FP8",
+    "--trust-remote-code",
+    "--tp",
+    "1",
+    "--reasoning-parser",
+    "qwen4",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--mamba-ssm-dtype",
+    "bfloat16"
+  ],
+  "engine": "sglang",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "tag": "sglang-s5",
+  "image": "lmsysorg/sglang@sha256:a574b8c4d271459718a64f9dacd5ba373fcd4e75ee99770abeab4203557eccbd",
+  "patches": [
+    "sglang_s5"
+  ],
+  "env": {}
+}

@@ -222,6 +222,61 @@ So on SGLang it makes individual requests faster at light load, but it doesn't r
 
 **Smaller prefill chunks on vLLM.** Covered above: four times the chunks, each paying the same fixed cost.
 
+## Prefill and decode, in tokens per second
+
+It helps to split the work into its two halves. Prefill reads the prompt, and decode writes the answer one token at a
+time.
+
+### Under load, at each config's best rate
+
+During a 300-second run, every request's prompt tokens count as prefill and its 300 output tokens count as decode. Add
+them up and divide by 300 s:
+
+    prefill tok/s = all prompt tokens of the requests sent / 300 s
+    decode tok/s  = all output tokens of the requests sent / 300 s
+
+The average prompt is about 2,500 tokens (90% at ~1k, 10% at ~16k) against 300 output tokens. So every second of
+serving carries roughly 8.5 prompt tokens for every token generated.
+
+| Config | Best rate | Prefill tok/s | Decode tok/s |
+|---|---|---|---|
+| vLLM defaults | 6 req/s | 14,486 | 1,753 |
+| SGLang defaults | 6 req/s | 14,486 | 1,753 |
+| SGLang tuned | 7 req/s | 18,122 | 2,077 |
+| vLLM tuned | 10 req/s | 26,220 | 2,947 |
+
+(Seed 0; seed 1 is within 4%.) The two defaults show the same numbers because, at the same rate and seed, every
+engine gets exactly the same requests. These columns say how much work arrived. What differs between engines is
+whether they kept up within the latency limits.
+
+### What each engine can do flat out
+
+From the profiling runs, prefill speed is one prompt at a time, timed to the first token. Decode speed is a fixed
+batch of requests divided by the time per step.
+
+| | vLLM defaults | vLLM + CUDA graphs | SGLang + BF16 state | SGLang tuned |
+|---|---|---|---|---|
+| Prefill, 8k prompt | 34k tok/s (253 ms) | 44k tok/s (187 ms) | 34k tok/s (240 ms) | 34k tok/s (240 ms) |
+| Prefill, 16k prompt | 45k tok/s (383 ms) | 46k tok/s (359 ms) | 37k tok/s (441 ms) | 38k tok/s (428 ms) |
+| Decode, batch 64 | — | 4,800 tok/s (13.3 ms/step) | 4,800 tok/s (13.4 ms/step) | 5,100 tok/s (12.5 ms/step) |
+| Decode, batch 192 (GPU kernel time) | — | 8,200 tok/s | 7,900 tok/s | 9,100 tok/s |
+
+- I left out decode for vLLM's defaults: that profile ran on random-token prompts, which make MoE decode look faster
+  than it is (see "Real text, not random tokens" above).
+- The batch-192 numbers count only GPU kernel time, so they are a ceiling, not what a client sees.
+- vLLM's best config adds speculative decoding on top. Each step then produces 2.26 tokens per request instead of
+  one, so its real decode rate is well above these.
+
+### Putting the two together
+
+Divide the prefill load by the prefill speed and you get the share of the GPU spent just reading prompts:
+- **vLLM tuned at 10 req/s:** 26,220 / ~44,000 ≈ 60% of the GPU on prefill, leaving ~40% for decode.
+- **SGLang tuned at 7 req/s:** 18,122 / ~34,000 ≈ 53% already on prefill.
+
+That's the whole story of this workload in one line. Prefill eats more than half the GPU, so the engine with faster
+prefill (vLLM, with CUDA graphs) can take more requests before decode runs out of room. On SGLang, prefill speed is
+the next thing to fix.
+
 ## The short runs fooled me
 
 The quick 60-second runs said vLLM's defaults could handle 8 req/s. The 300-second runs said no: TPOT was 62–80 ms
