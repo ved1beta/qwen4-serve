@@ -1,18 +1,19 @@
-# Video script: Serving Qwen4-35B-A3B on one GPU (about 55 seconds)
+# Video script: Serving Qwen4-35B-A3B on one GPU (about 60 seconds)
 
-Vertical video, 1080×1920. Each beat names the infographic section to show or zoom into. About 145 words of
-narration at a relaxed pace.
+For the one-slide summary (16:9, white). Pan or zoom across the three columns as you go. About 160 words at a relaxed
+pace.
 
 | Time | On screen | Narration |
 |---|---|---|
-| 0–5 s | Title | "I tried to serve Qwen4, the new 35B mixture-of-experts model, on a single H200, as fast and as cheap as I could." |
-| 5–14 s | 01, the layer strip | "This model is different. Thirty of its forty layers don't keep a growing KV cache; they keep a fixed state, about 63 megabytes per request. And the attention layers only read 2,048 tokens." |
-| 14–22 s | 02, the baselines | "Out of the box, vLLM and SGLang both top out at six requests per second. vLLM's running requests slow down, and SGLang caps itself at 125 requests and starts queueing." |
-| 22–32 s | 03, SGLang column | "On SGLang: storing that state in BF16 doubled the cap. Reading the KV cache in place instead of copying it made attention three times faster. And I got its fast prefill kernel back." |
-| 32–42 s | 03, vLLM column | "On vLLM: CUDA graphs for prefill steps killed about 100 milliseconds of launch overhead, and the model's built-in draft head cut token time by a third." |
-| 42–50 s | 04, short tests | "One lesson: my sixty-second tests were too optimistic. Five-minute runs caught bursts of long prompts the short ones missed." |
-| 50–57 s | The two result cards, then the footer | "Final result: vLLM went from six to ten requests per second, forty percent cheaper per token. Full write-up on my blog." |
+| 0–5 s | Title | "I served Qwen4, the new 35-billion-parameter mixture-of-experts model, on one H200, with vLLM and SGLang, and tried to make it as fast and cheap as possible." |
+| 5–14 s | Column 1, the layer strip | "This model is different. Thirty of its forty layers keep a fixed state, about 63 megabytes per request, instead of a growing KV cache. And the attention layers read only 2,048 tokens." |
+| 14–20 s | Column 1, the grey box | "Out of the box, both engines top out at six requests per second." |
+| 20–30 s | Column 2, the before/after diagram | "On SGLang, attention copied the KV cache before reading it: three passes over the data. Reading it in place made attention almost three times faster." |
+| 30–38 s | Column 2, the fix list | "BF16 state doubled SGLang's request cap. On vLLM, CUDA graphs cut about 100 milliseconds of launch overhead per prefill step, and the built-in draft head cut token time by a third." |
+| 38–46 s | Column 3, bars and table | "Result: vLLM went from six to ten requests per second. That's 26,000 prompt tokens and about 3,000 output tokens every second, at 47 cents per million tokens." |
+| 46–51 s | Column 3, the prefill line | "Prompts outweigh answers almost nine to one, so prefill takes about 60% of the GPU." |
+| 51–60 s | Column 3, short-tests bars and re-check line | "Two lessons. Sixty-second tests were too optimistic; five-minute runs caught the bursts. And I re-ran everything on fresh machines: same token counts, latency within 13%, both still pass. Full write-up on my blog." |
 
 ## A 30-second cut
-Keep the 0–5, 14–22, 32–42 and 50–57 beats. For the SGLang beat, use this one line: "On SGLang, BF16 state and
-reading the cache in place got it to seven."
+Keep 0–5, 14–20, 38–46 and 51–60, and replace the last beat with: "Five-minute runs, re-checked on fresh machines.
+Full write-up on my blog."
