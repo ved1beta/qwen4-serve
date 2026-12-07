@@ -301,6 +301,11 @@ Here's the reassuring part. One of my long runs was interrupted when the cloud m
 from scratch on a fresh one. Every 95th-percentile number came back within 1–4 ms. So the variation comes from the
 random arrivals, not from the server being flaky.
 
+A day later I re-ran both best configs on fresh machines, with the same seed. The token counts came back identical,
+as they should, since the requests are the same. Latency moved a little: vLLM's p95s were 2–4% higher, and SGLang's
+9–13% higher (first token 0.95 s, token time 38 ms). Both still pass, but SGLang has less headroom at 7 req/s than
+the first run suggested. Different machines on the same GPU type do differ a bit.
+
 The short runs still ranked every config correctly; they were just optimistic about where the limit was. My takeaway:
 use short runs to compare, and long runs to report.
 

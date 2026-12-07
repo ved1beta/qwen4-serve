@@ -105,7 +105,8 @@ python3 bench/report.py                                        # results table
 | 2026-12-06 | FINAL sglang-s5 1st container, preempted after 27 min (BREAK-006) | 27 | ~2.60 |
 | 2026-12-07 | FINAL vllm-v5 6,8,10 rps (knee 10 rps) | 39 | 3.70 |
 | 2026-12-07 | FINAL sglang-s5 6,7 rps (knee 7 rps) | 27 | 2.53 |
-| | **Total so far** | | **≈ 45.31** |
+| 2026-12-07 | RECHECK vllm-v5 @10 + sglang-s5 @7, 300 s seed 0 (tokens identical; p95 +2-4% / +9-13%, both pass) | 23 | 2.18 |
+| | **Total so far** | | **≈ 47.49** |
 
 ## Results
 (screens and finals, from `python3 bench/report.py`)
