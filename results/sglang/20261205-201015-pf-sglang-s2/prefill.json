@@ -1,0 +1,3217 @@
+{
+  "engine": "sglang",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "tag": "pf-sglang-s2",
+  "extra": "--mamba-ssm-dtype bfloat16 --admin-api-key d8c63d0cac269c6f",
+  "scan": {
+    "rows": [
+      {
+        "len": 512,
+        "prompt_tokens": 561,
+        "ttft_ms": 57.9,
+        "ttft_ms_all": [
+          62.1,
+          57.9,
+          55.1
+        ]
+      },
+      {
+        "len": 2048,
+        "prompt_tokens": 2159,
+        "ttft_ms": 70.8,
+        "ttft_ms_all": [
+          1048.2,
+          70.8,
+          70.3
+        ]
+      },
+      {
+        "len": 8192,
+        "prompt_tokens": 8578,
+        "ttft_ms": 255.7,
+        "ttft_ms_all": [
+          255.7,
+          254.0,
+          1138.2
+        ]
+      },
+      {
+        "len": 16384,
+        "prompt_tokens": 17139,
+        "ttft_ms": 454.4,
+        "ttft_ms_all": [
+          454.4,
+          451.7,
+          457.1
+        ]
+      }
+    ],
+    "fixed_ms": 34.1,
+    "us_per_token": 24.71,
+    "marginal_tok_s": 40476
+  },
+  "mixed": {
+    "batch": 64,
+    "by_len": {
+      "2048": {
+        "ttft_ms": 97.4,
+        "stall_ms": 65.0,
+        "worst_gap_ms": 72.2,
+        "rows": [
+          {
+            "ttft_ms": 97.4,
+            "stall_ms": 67.7,
+            "worst_gap_ms": 75.3
+          },
+          {
+            "ttft_ms": 92.9,
+            "stall_ms": 65.0,
+            "worst_gap_ms": 72.2
+          },
+          {
+            "ttft_ms": 99.0,
+            "stall_ms": 63.9,
+            "worst_gap_ms": 72.2
+          }
+        ]
+      },
+      "8192": {
+        "ttft_ms": 274.6,
+        "stall_ms": 241.1,
+        "worst_gap_ms": 196.7,
+        "rows": [
+          {
+            "ttft_ms": 270.6,
+            "stall_ms": 241.1,
+            "worst_gap_ms": 197.8
+          },
+          {
+            "ttft_ms": 274.6,
+            "stall_ms": 239.4,
+            "worst_gap_ms": 196.3
+          },
+          {
+            "ttft_ms": 279.9,
+            "stall_ms": 242.2,
+            "worst_gap_ms": 196.7
+          }
+        ]
+      }
+    },
+    "decode_step_ms": 11.9,
+    "profiled_window_s": 2.68,
+    "profiled_len": 2048,
+    "trace": {
+      "steps": 1,
+      "span_ms": 420.0,
+      "gpu_busy_frac": 0.946,
+      "kernel_ms_per_step": 440.47,
+      "categories_ms_per_step": {
+        "moe": 141.981,
+        "dense gemm": 101.247,
+        "attention": 63.985,
+        "gdn / linear attn": 44.061,
+        "norm / act / rope": 34.006,
+        "hyper-connections": 19.023,
+        "copy / memset": 15.507,
+        "other": 9.793,
+        "quant": 5.48,
+        "n-gram (PLE) lookup": 2.252,
+        "sparse indexer": 1.952,
+        "sampling / logits": 1.182
+      },
+      "top_kernels": [
+        {
+          "name": "fused_moe_kernel",
+          "category": "moe",
+          "ms_per_step": 121.918,
+          "calls_per_step": 2320.0,
+          "share": 0.277
+        },
+        {
+          "name": "_compact_kv",
+          "category": "attention",
+          "ms_per_step": 37.849,
+          "calls_per_step": 280.0,
+          "share": 0.086
+        },
+        {
+          "name": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 32.309,
+          "calls_per_step": 840.0,
+          "share": 0.073
+        },
+        {
+          "name": "kernel_cutlass_kernel_sglangkernelsopsattentionflash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__tensor000o811121081_tensor000o111012_tensor000o1",
+          "category": "attention",
+          "ms_per_step": 20.488,
+          "calls_per_step": 280.0,
+          "share": 0.047
+        },
+        {
+          "name": "void sglang::hc_combine_kernel<4l, 2048l, true, __nv_bfloat16>(sglang::HcCombineParams)",
+          "category": "hyper-connections",
+          "ms_per_step": 19.023,
+          "calls_per_step": 2320.0,
+          "share": 0.043
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, true, false, false, false, true>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 14.864,
+          "calls_per_step": 1160.0,
+          "share": 0.034
+        },
+        {
+          "name": "nvjet_sm90_tst_128x64_64x8_4x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 13.823,
+          "calls_per_step": 810.0,
+          "share": 0.031
+        },
+        {
+          "name": "nvjet_sm90_tst_64x32_64x16_4x2_h_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 11.273,
+          "calls_per_step": 2187.0,
+          "share": 0.026
+        },
+        {
+          "name": "nvjet_sm90_tst_64x8_64x16_1x2_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 10.351,
+          "calls_per_step": 1080.0,
+          "share": 0.023
+        },
+        {
+          "name": "nvjet_sm90_tst_88x64_64x11_4x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 9.548,
+          "calls_per_step": 2187.0,
+          "share": 0.022
+        },
+        {
+          "name": "nvjet_sm90_tst_64x64_64x13_4x1_v_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 9.178,
+          "calls_per_step": 1080.0,
+          "share": 0.021
+        },
+        {
+          "name": "nvjet_sm90_tst_64x8_64x16_2x4_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 8.909,
+          "calls_per_step": 1400.0,
+          "share": 0.02
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, fals",
+          "category": "dense gemm",
+          "ms_per_step": 7.38,
+          "calls_per_step": 3429.0,
+          "share": 0.017
+        },
+        {
+          "name": "nvjet_sm90_tst_384x64_64x3_2x1_v_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 6.677,
+          "calls_per_step": 27.0,
+          "share": 0.015
+        },
+        {
+          "name": "nvjet_sm90_tst_192x192_64x4_2x1_v_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 6.13,
+          "calls_per_step": 111.0,
+          "share": 0.014
+        },
+        {
+          "name": "void sglang::grouped_gemma_rmsnorm_kernel<2048l, true, __nv_bfloat16>(sglang::GroupedGemmaRMSNormParams)",
+          "category": "moe",
+          "ms_per_step": 6.011,
+          "calls_per_step": 2436.0,
+          "share": 0.014
+        },
+        {
+          "name": "_sparse_gqa_prefill",
+          "category": "attention",
+          "ms_per_step": 5.648,
+          "calls_per_step": 10.0,
+          "share": 0.013
+        },
+        {
+          "name": "triton_poi_fused_mean_mul_sigmoid_view_1",
+          "category": "norm / act / rope",
+          "ms_per_step": 5.574,
+          "calls_per_step": 2349.0,
+          "share": 0.013
+        },
+        {
+          "name": "_fused_qkvzba_causal_conv1d_update_contiguous_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 5.205,
+          "calls_per_step": 840.0,
+          "share": 0.012
+        },
+        {
+          "name": "nvjet_sm90_tst_24x64_64x16_4x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 4.448,
+          "calls_per_step": 1107.0,
+          "share": 0.01
+        },
+        {
+          "name": "void moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int, int, unsigned long, int*, bool, bool, int, int)",
+          "category": "moe",
+          "ms_per_step": 3.574,
+          "calls_per_step": 1160.0,
+          "share": 0.008
+        },
+        {
+          "name": "nvjet_sm90_tst_96x64_64x10_4x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 3.521,
+          "calls_per_step": 270.0,
+          "share": 0.008
+        },
+        {
+          "name": "void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scoring)1, __nv_bfloat16, float, false, true, false, false, 1u>(sgla",
+          "category": "moe",
+          "ms_per_step": 3.487,
+          "calls_per_step": 1160.0,
+          "share": 0.008
+        },
+        {
+          "name": "void count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, unsigned long, bool)",
+          "category": "moe",
+          "ms_per_step": 3.345,
+          "calls_per_step": 1160.0,
+          "share": 0.008
+        },
+        {
+          "name": "_layer_norm_fwd_1pass_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 2.969,
+          "calls_per_step": 870.0,
+          "share": 0.007
+        },
+        {
+          "name": "triton_poi_fused_div_silu_0",
+          "category": "norm / act / rope",
+          "ms_per_step": 2.882,
+          "calls_per_step": 2349.0,
+          "share": 0.007
+        },
+        {
+          "name": "_fused_gate_sigmoid_mul_add_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 2.819,
+          "calls_per_step": 1160.0,
+          "share": 0.006
+        },
+        {
+          "name": "void moe_sum_reduce_kernel<c10::BFloat16, 8>(c10::BFloat16 const*, c10::BFloat16*, long, long, long, long, long, at::OpMathType<c10::BFloat16>::type)",
+          "category": "moe",
+          "ms_per_step": 2.739,
+          "calls_per_step": 1120.0,
+          "share": 0.006
+        },
+        {
+          "name": "nvjet_sm90_tst_192x192_64x4_1x2_h_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 2.555,
+          "calls_per_step": 80.0,
+          "share": 0.006
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<float>, st",
+          "category": "copy / memset",
+          "ms_per_step": 2.508,
+          "calls_per_step": 58.0,
+          "share": 0.006
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, true>(std::",
+          "category": "quant",
+          "ms_per_step": 2.494,
+          "calls_per_step": 1160.0,
+          "share": 0.006
+        },
+        {
+          "name": "kernel_kernel",
+          "category": "other",
+          "ms_per_step": 2.273,
+          "calls_per_step": 290.0,
+          "share": 0.005
+        },
+        {
+          "name": "_gather_ple_embedding_from_pinned_kernel",
+          "category": "n-gram (PLE) lookup",
+          "ms_per_step": 2.252,
+          "calls_per_step": 29.0,
+          "share": 0.005
+        },
+        {
+          "name": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+          "category": "gdn / linear attn",
+          "ms_per_step": 2.188,
+          "calls_per_step": 30.0,
+          "share": 0.005
+        },
+        {
+          "name": "_fused_qk_rmsnorm_rope_gate_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 2.095,
+          "calls_per_step": 290.0,
+          "share": 0.005
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, false>(std:",
+          "category": "quant",
+          "ms_per_step": 1.971,
+          "calls_per_step": 1160.0,
+          "share": 0.004
+        },
+        {
+          "name": "void sglang::fast_topk_detail::fast_topk_kernel<512, true>(sglang::fast_topk_detail::FastTopKParams)",
+          "category": "sparse indexer",
+          "ms_per_step": 1.952,
+          "calls_per_step": 290.0,
+          "share": 0.004
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, false, false, false, false, false>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 1.758,
+          "calls_per_step": 1160.0,
+          "share": 0.004
+        },
+        {
+          "name": "nvjet_sm90_tst_128x80_64x8_2x2_h_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 1.514,
+          "calls_per_step": 81.0,
+          "share": 0.003
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambd",
+          "category": "copy / memset",
+          "ms_per_step": 1.475,
+          "calls_per_step": 29.0,
+          "share": 0.003
+        },
+        {
+          "name": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 1.47,
+          "calls_per_step": 30.0,
+          "share": 0.003
+        },
+        {
+          "name": "void sglang::qsa_index_k_compress_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexKCompressParams)",
+          "category": "other",
+          "ms_per_step": 1.395,
+          "calls_per_step": 290.0,
+          "share": 0.003
+        },
+        {
+          "name": "memcpy32_post",
+          "category": "copy / memset",
+          "ms_per_step": 1.368,
+          "calls_per_step": 1120.0,
+          "share": 0.003
+        },
+        {
+          "name": "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexQPrepParams)",
+          "category": "other",
+          "ms_per_step": 1.287,
+          "calls_per_step": 290.0,
+          "share": 0.003
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)",
+          "category": "copy / memset",
+          "ms_per_step": 1.179,
+          "calls_per_step": 143.0,
+          "share": 0.003
+        },
+        {
+          "name": "nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 1.101,
+          "calls_per_step": 10.0,
+          "share": 0.002
+        },
+        {
+          "name": "chunk_fwd_kernel_o",
+          "category": "gdn / linear attn",
+          "ms_per_step": 1.091,
+          "calls_per_step": 30.0,
+          "share": 0.002
+        },
+        {
+          "name": "_causal_conv1d_fwd_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 1.055,
+          "calls_per_step": 30.0,
+          "share": 0.002
+        },
+        {
+          "name": "_rope_tail_fake_quant_fp4_kernel",
+          "category": "quant",
+          "ms_per_step": 1.015,
+          "calls_per_step": 580.0,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 2, 128, 1, 16, 8>(char*,",
+          "category": "copy / memset",
+          "ms_per_step": 1.011,
+          "calls_per_step": 29.0,
+          "share": 0.002
+        },
+        {
+          "name": "void moe_sum_reduce_warp_per_token_vec_kernel<8>(c10::BFloat16 const*, c10::BFloat16*, long, long, long, long, long, long, float)",
+          "category": "moe",
+          "ms_per_step": 0.906,
+          "calls_per_step": 40.0,
+          "share": 0.002
+        },
+        {
+          "name": "_qsa_graph_row_metadata_kernel",
+          "category": "other",
+          "ms_per_step": 0.878,
+          "calls_per_step": 28.0,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&",
+          "category": "copy / memset",
+          "ms_per_step": 0.853,
+          "calls_per_step": 89.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_96x192_64x5_1x2_h_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.846,
+          "calls_per_step": 40.0,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<float>, std::array",
+          "category": "copy / memset",
+          "ms_per_step": 0.84,
+          "calls_per_step": 87.0,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::opera",
+          "category": "copy / memset",
+          "ms_per_step": 0.8,
+          "calls_per_step": 300.0,
+          "share": 0.002
+        },
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "category": "copy / memset",
+          "ms_per_step": 0.764,
+          "calls_per_step": 154.0,
+          "share": 0.002
+        },
+        {
+          "name": "recompute_w_u_fwd_kernel",
+          "category": "other",
+          "ms_per_step": 0.678,
+          "calls_per_step": 30.0,
+          "share": 0.002
+        },
+        {
+          "name": "_expand_qsa_block_indices_kernel",
+          "category": "other",
+          "ms_per_step": 0.67,
+          "calls_per_step": 290.0,
+          "share": 0.002
+        },
+        {
+          "name": "softcap_inplace_logits_kernel",
+          "category": "sampling / logits",
+          "ms_per_step": 0.646,
+          "calls_per_step": 29.0,
+          "share": 0.001
+        }
+      ]
+    }
+  },
+  "prefill_traces": {
+    "512": {
+      "ttft_ms_profiled": 79.2,
+      "steps": 1,
+      "span_ms": 76.2,
+      "gpu_busy_frac": 0.339,
+      "kernel_ms_per_step": 28.89,
+      "categories_ms_per_step": {
+        "moe": 9.646,
+        "dense gemm": 7.749,
+        "gdn / linear attn": 2.292,
+        "copy / memset": 2.283,
+        "hyper-connections": 2.26,
+        "norm / act / rope": 2.198,
+        "attention": 0.849,
+        "other": 0.795,
+        "quant": 0.419,
+        "n-gram (PLE) lookup": 0.341,
+        "sparse indexer": 0.049,
+        "sampling / logits": 0.009
+      },
+      "top_kernels": [
+        {
+          "name": "fused_moe_kernel",
+          "category": "moe",
+          "ms_per_step": 7.795,
+          "calls_per_step": 160.0,
+          "share": 0.27
+        },
+        {
+          "name": "void sglang::hc_combine_kernel<4l, 2048l, true, __nv_bfloat16>(sglang::HcCombineParams)",
+          "category": "hyper-connections",
+          "ms_per_step": 1.395,
+          "calls_per_step": 160.0,
+          "share": 0.048
+        },
+        {
+          "name": "nvjet_sm90_tst_128x160_64x5_2x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 1.291,
+          "calls_per_step": 30.0,
+          "share": 0.045
+        },
+        {
+          "name": "nvjet_sm90_tst_128x80_64x8_1x2_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.895,
+          "calls_per_step": 40.0,
+          "share": 0.031
+        },
+        {
+          "name": "_hc_mix_persistent_kernel",
+          "category": "hyper-connections",
+          "ms_per_step": 0.865,
+          "calls_per_step": 81.0,
+          "share": 0.03
+        },
+        {
+          "name": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.719,
+          "calls_per_step": 30.0,
+          "share": 0.025
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, true, false, false, false, true>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.695,
+          "calls_per_step": 80.0,
+          "share": 0.024
+        },
+        {
+          "name": "nvjet_sm90_tst_192x192_64x4_2x1_v_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.684,
+          "calls_per_step": 82.0,
+          "share": 0.024
+        },
+        {
+          "name": "nvjet_sm90_tst_64x64_64x13_4x2_h_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.645,
+          "calls_per_step": 81.0,
+          "share": 0.022
+        },
+        {
+          "name": "_sparse_gqa_prefill",
+          "category": "attention",
+          "ms_per_step": 0.642,
+          "calls_per_step": 10.0,
+          "share": 0.022
+        },
+        {
+          "name": "nvjet_sm90_tst_128x8_64x12_4x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.59,
+          "calls_per_step": 40.0,
+          "share": 0.02
+        },
+        {
+          "name": "nvjet_sm90_tst_8x64_64x16_2x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.538,
+          "calls_per_step": 40.0,
+          "share": 0.019
+        },
+        {
+          "name": "nvjet_sm90_tst_8x64_64x16_4x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.521,
+          "calls_per_step": 50.0,
+          "share": 0.018
+        },
+        {
+          "name": "void sglang::grouped_gemma_rmsnorm_kernel<2048l, true, __nv_bfloat16>(sglang::GroupedGemmaRMSNormParams)",
+          "category": "moe",
+          "ms_per_step": 0.511,
+          "calls_per_step": 168.0,
+          "share": 0.018
+        },
+        {
+          "name": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.472,
+          "calls_per_step": 30.0,
+          "share": 0.016
+        },
+        {
+          "name": "nvjet_sm90_tst_512x8_64x3_2x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.471,
+          "calls_per_step": 2.0,
+          "share": 0.016
+        },
+        {
+          "name": "triton_poi_fused_mean_mul_sigmoid_view_1",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.445,
+          "calls_per_step": 81.0,
+          "share": 0.015
+        },
+        {
+          "name": "nvjet_sm90_tst_64x96_64x10_4x2_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.431,
+          "calls_per_step": 40.0,
+          "share": 0.015
+        },
+        {
+          "name": "void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scoring)1, __nv_bfloat16, float, false, true, false, false, 1u>(sgla",
+          "category": "moe",
+          "ms_per_step": 0.413,
+          "calls_per_step": 80.0,
+          "share": 0.014
+        },
+        {
+          "name": "_causal_conv1d_fwd_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.373,
+          "calls_per_step": 30.0,
+          "share": 0.013
+        },
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "category": "copy / memset",
+          "ms_per_step": 0.368,
+          "calls_per_step": 101.0,
+          "share": 0.013
+        },
+        {
+          "name": "nvjet_sm90_tst_128x192_64x5_2x1_v_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.347,
+          "calls_per_step": 10.0,
+          "share": 0.012
+        },
+        {
+          "name": "_gather_ple_embedding_from_pinned_kernel",
+          "category": "n-gram (PLE) lookup",
+          "ms_per_step": 0.341,
+          "calls_per_step": 2.0,
+          "share": 0.012
+        },
+        {
+          "name": "chunk_fwd_kernel_o",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.325,
+          "calls_per_step": 30.0,
+          "share": 0.011
+        },
+        {
+          "name": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.284,
+          "calls_per_step": 40.0,
+          "share": 0.01
+        },
+        {
+          "name": "nvjet_sm90_tst_128x96_64x7_4x2_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.276,
+          "calls_per_step": 40.0,
+          "share": 0.01
+        },
+        {
+          "name": "_layer_norm_fwd_1pass_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.273,
+          "calls_per_step": 60.0,
+          "share": 0.009
+        },
+        {
+          "name": "nvjet_sm90_tst_64x24_64x16_2x4_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.266,
+          "calls_per_step": 40.0,
+          "share": 0.009
+        },
+        {
+          "name": "void moe_sum_reduce_warp_per_token_vec_kernel<8>(c10::BFloat16 const*, c10::BFloat16*, long, long, long, long, long, long, float)",
+          "category": "moe",
+          "ms_per_step": 0.26,
+          "calls_per_step": 40.0,
+          "share": 0.009
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, fals",
+          "category": "dense gemm",
+          "ms_per_step": 0.24,
+          "calls_per_step": 121.0,
+          "share": 0.008
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&",
+          "category": "copy / memset",
+          "ms_per_step": 0.236,
+          "calls_per_step": 62.0,
+          "share": 0.008
+        },
+        {
+          "name": "_moe_sum_reduce_kernel",
+          "category": "moe",
+          "ms_per_step": 0.233,
+          "calls_per_step": 40.0,
+          "share": 0.008
+        },
+        {
+          "name": "recompute_w_u_fwd_kernel",
+          "category": "other",
+          "ms_per_step": 0.229,
+          "calls_per_step": 30.0,
+          "share": 0.008
+        },
+        {
+          "name": "_fused_gate_sigmoid_mul_add_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.216,
+          "calls_per_step": 80.0,
+          "share": 0.007
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, true>(std::",
+          "category": "quant",
+          "ms_per_step": 0.18,
+          "calls_per_step": 80.0,
+          "share": 0.006
+        },
+        {
+          "name": "_fused_qk_rmsnorm_rope_gate_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.179,
+          "calls_per_step": 20.0,
+          "share": 0.006
+        },
+        {
+          "name": "kernel_cutlass_kernel_sglangkernelsopsattentionflash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__tensor000o811121081_tensor000o111012_tensor000o1",
+          "category": "attention",
+          "ms_per_step": 0.179,
+          "calls_per_step": 10.0,
+          "share": 0.006
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, false>(std:",
+          "category": "quant",
+          "ms_per_step": 0.176,
+          "calls_per_step": 80.0,
+          "share": 0.006
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<c10::BFloa",
+          "category": "copy / memset",
+          "ms_per_step": 0.171,
+          "calls_per_step": 113.0,
+          "share": 0.006
+        },
+        {
+          "name": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.165,
+          "calls_per_step": 41.0,
+          "share": 0.006
+        },
+        {
+          "name": "void moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int, int, unsigned long, int*, bool, bool, int, int)",
+          "category": "moe",
+          "ms_per_step": 0.15,
+          "calls_per_step": 40.0,
+          "share": 0.005
+        },
+        {
+          "name": "void count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, unsigned long, bool)",
+          "category": "moe",
+          "ms_per_step": 0.15,
+          "calls_per_step": 40.0,
+          "share": 0.005
+        },
+        {
+          "name": "_moe_align_small_numel_kernel",
+          "category": "moe",
+          "ms_per_step": 0.134,
+          "calls_per_step": 40.0,
+          "share": 0.005
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&",
+          "category": "copy / memset",
+          "ms_per_step": 0.129,
+          "calls_per_step": 31.0,
+          "share": 0.004
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, false, false, false, false, false>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.124,
+          "calls_per_step": 80.0,
+          "share": 0.004
+        },
+        {
+          "name": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.124,
+          "calls_per_step": 30.0,
+          "share": 0.004
+        },
+        {
+          "name": "fused_qkv_split_gdn_prefill_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.117,
+          "calls_per_step": 30.0,
+          "share": 0.004
+        },
+        {
+          "name": "triton_poi_fused_div_silu_0",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.107,
+          "calls_per_step": 81.0,
+          "share": 0.004
+        },
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::opera",
+          "category": "copy / memset",
+          "ms_per_step": 0.102,
+          "calls_per_step": 57.0,
+          "share": 0.004
+        },
+        {
+          "name": "l2norm_fwd_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.101,
+          "calls_per_step": 60.0,
+          "share": 0.004
+        },
+        {
+          "name": "memcpy128_aligned",
+          "category": "copy / memset",
+          "ms_per_step": 0.092,
+          "calls_per_step": 42.0,
+          "share": 0.003
+        },
+        {
+          "name": "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexQPrepParams)",
+          "category": "other",
+          "ms_per_step": 0.088,
+          "calls_per_step": 20.0,
+          "share": 0.003
+        },
+        {
+          "name": "fused_gdn_gating_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.087,
+          "calls_per_step": 30.0,
+          "share": 0.003
+        },
+        {
+          "name": "nvjet_sm90_tst_64x64_64x13_2x4_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.087,
+          "calls_per_step": 10.0,
+          "share": 0.003
+        },
+        {
+          "name": "void sglang::qsa_index_k_compress_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexKCompressParams)",
+          "category": "other",
+          "ms_per_step": 0.085,
+          "calls_per_step": 20.0,
+          "share": 0.003
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 2, 128, 1, 16, 8>(char*,",
+          "category": "copy / memset",
+          "ms_per_step": 0.078,
+          "calls_per_step": 2.0,
+          "share": 0.003
+        },
+        {
+          "name": "void at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_internal_kernel<false, at::native::OpaqueType<4>, long>::operator()",
+          "category": "copy / memset",
+          "ms_per_step": 0.074,
+          "calls_per_step": 31.0,
+          "share": 0.003
+        },
+        {
+          "name": "_fused_qkvzba_causal_conv1d_update_contiguous_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.073,
+          "calls_per_step": 30.0,
+          "share": 0.003
+        },
+        {
+          "name": "chunk_local_cumsum_scalar_kernel",
+          "category": "other",
+          "ms_per_step": 0.072,
+          "calls_per_step": 30.0,
+          "share": 0.002
+        },
+        {
+          "name": "_rope_tail_fake_quant_fp4_kernel",
+          "category": "quant",
+          "ms_per_step": 0.064,
+          "calls_per_step": 40.0,
+          "share": 0.002
+        }
+      ]
+    },
+    "2048": {
+      "ttft_ms_profiled": 81.7,
+      "steps": 1,
+      "span_ms": 76.5,
+      "gpu_busy_frac": 0.768,
+      "kernel_ms_per_step": 62.177,
+      "categories_ms_per_step": {
+        "moe": 16.417,
+        "dense gemm": 15.937,
+        "gdn / linear attn": 6.72,
+        "attention": 6.192,
+        "norm / act / rope": 5.524,
+        "hyper-connections": 4.119,
+        "copy / memset": 3.386,
+        "other": 1.718,
+        "n-gram (PLE) lookup": 1.259,
+        "quant": 0.716,
+        "sparse indexer": 0.179,
+        "sampling / logits": 0.009
+      },
+      "top_kernels": [
+        {
+          "name": "fused_moe_kernel",
+          "category": "moe",
+          "ms_per_step": 12.363,
+          "calls_per_step": 160.0,
+          "share": 0.199
+        },
+        {
+          "name": "nvjet_sm90_tst_192x192_64x4_2x1_v_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 6.15,
+          "calls_per_step": 111.0,
+          "share": 0.099
+        },
+        {
+          "name": "_sparse_gqa_prefill",
+          "category": "attention",
+          "ms_per_step": 5.717,
+          "calls_per_step": 10.0,
+          "share": 0.092
+        },
+        {
+          "name": "void sglang::hc_combine_kernel<4l, 2048l, true, __nv_bfloat16>(sglang::HcCombineParams)",
+          "category": "hyper-connections",
+          "ms_per_step": 3.243,
+          "calls_per_step": 160.0,
+          "share": 0.052
+        },
+        {
+          "name": "nvjet_sm90_tst_192x192_64x4_1x2_h_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 2.557,
+          "calls_per_step": 80.0,
+          "share": 0.041
+        },
+        {
+          "name": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+          "category": "gdn / linear attn",
+          "ms_per_step": 2.188,
+          "calls_per_step": 30.0,
+          "share": 0.035
+        },
+        {
+          "name": "triton_poi_fused_mean_mul_sigmoid_view_1",
+          "category": "norm / act / rope",
+          "ms_per_step": 1.845,
+          "calls_per_step": 81.0,
+          "share": 0.03
+        },
+        {
+          "name": "void sglang::grouped_gemma_rmsnorm_kernel<2048l, true, __nv_bfloat16>(sglang::GroupedGemmaRMSNormParams)",
+          "category": "moe",
+          "ms_per_step": 1.623,
+          "calls_per_step": 168.0,
+          "share": 0.026
+        },
+        {
+          "name": "nvjet_sm90_tst_128x80_64x8_2x2_h_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 1.504,
+          "calls_per_step": 81.0,
+          "share": 0.024
+        },
+        {
+          "name": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 1.476,
+          "calls_per_step": 30.0,
+          "share": 0.024
+        },
+        {
+          "name": "_gather_ple_embedding_from_pinned_kernel",
+          "category": "n-gram (PLE) lookup",
+          "ms_per_step": 1.259,
+          "calls_per_step": 2.0,
+          "share": 0.02
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, true, false, false, false, true>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 1.12,
+          "calls_per_step": 80.0,
+          "share": 0.018
+        },
+        {
+          "name": "nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 1.107,
+          "calls_per_step": 10.0,
+          "share": 0.018
+        },
+        {
+          "name": "chunk_fwd_kernel_o",
+          "category": "gdn / linear attn",
+          "ms_per_step": 1.104,
+          "calls_per_step": 30.0,
+          "share": 0.018
+        },
+        {
+          "name": "_causal_conv1d_fwd_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 1.06,
+          "calls_per_step": 30.0,
+          "share": 0.017
+        },
+        {
+          "name": "void moe_sum_reduce_warp_per_token_vec_kernel<8>(c10::BFloat16 const*, c10::BFloat16*, long, long, long, long, long, long, float)",
+          "category": "moe",
+          "ms_per_step": 0.905,
+          "calls_per_step": 40.0,
+          "share": 0.015
+        },
+        {
+          "name": "_hc_mix_persistent_kernel",
+          "category": "hyper-connections",
+          "ms_per_step": 0.876,
+          "calls_per_step": 81.0,
+          "share": 0.014
+        },
+        {
+          "name": "nvjet_sm90_tst_96x192_64x5_1x2_h_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.854,
+          "calls_per_step": 40.0,
+          "share": 0.014
+        },
+        {
+          "name": "_layer_norm_fwd_1pass_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.777,
+          "calls_per_step": 60.0,
+          "share": 0.013
+        },
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "category": "copy / memset",
+          "ms_per_step": 0.701,
+          "calls_per_step": 101.0,
+          "share": 0.011
+        },
+        {
+          "name": "recompute_w_u_fwd_kernel",
+          "category": "other",
+          "ms_per_step": 0.686,
+          "calls_per_step": 30.0,
+          "share": 0.011
+        },
+        {
+          "name": "nvjet_sm90_tst_128x8_64x12_4x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.581,
+          "calls_per_step": 40.0,
+          "share": 0.009
+        },
+        {
+          "name": "void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scoring)1, __nv_bfloat16, float, false, true, false, false, 1u>(sgla",
+          "category": "moe",
+          "ms_per_step": 0.564,
+          "calls_per_step": 80.0,
+          "share": 0.009
+        },
+        {
+          "name": "_fused_qk_rmsnorm_rope_gate_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.558,
+          "calls_per_step": 20.0,
+          "share": 0.009
+        },
+        {
+          "name": "nvjet_sm90_tst_8x64_64x16_2x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.536,
+          "calls_per_step": 40.0,
+          "share": 0.009
+        },
+        {
+          "name": "nvjet_sm90_tst_8x64_64x16_4x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.519,
+          "calls_per_step": 50.0,
+          "share": 0.008
+        },
+        {
+          "name": "fused_qkv_split_gdn_prefill_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.489,
+          "calls_per_step": 30.0,
+          "share": 0.008
+        },
+        {
+          "name": "nvjet_sm90_tst_512x8_64x3_2x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.476,
+          "calls_per_step": 2.0,
+          "share": 0.008
+        },
+        {
+          "name": "_fused_gate_sigmoid_mul_add_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.45,
+          "calls_per_step": 80.0,
+          "share": 0.007
+        },
+        {
+          "name": "kernel_cutlass_kernel_sglangkernelsopsattentionflash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__tensor000o811121081_tensor000o111012_tensor000o1",
+          "category": "attention",
+          "ms_per_step": 0.436,
+          "calls_per_step": 10.0,
+          "share": 0.007
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, fals",
+          "category": "dense gemm",
+          "ms_per_step": 0.412,
+          "calls_per_step": 121.0,
+          "share": 0.007
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<c10::BFloa",
+          "category": "copy / memset",
+          "ms_per_step": 0.384,
+          "calls_per_step": 113.0,
+          "share": 0.006
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, true>(std::",
+          "category": "quant",
+          "ms_per_step": 0.359,
+          "calls_per_step": 80.0,
+          "share": 0.006
+        },
+        {
+          "name": "void moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int, int, unsigned long, int*, bool, bool, int, int)",
+          "category": "moe",
+          "ms_per_step": 0.334,
+          "calls_per_step": 40.0,
+          "share": 0.005
+        },
+        {
+          "name": "nvjet_sm90_tst_64x80_64x11_4x2_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.324,
+          "calls_per_step": 40.0,
+          "share": 0.005
+        },
+        {
+          "name": "l2norm_fwd_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.302,
+          "calls_per_step": 60.0,
+          "share": 0.005
+        },
+        {
+          "name": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.286,
+          "calls_per_step": 40.0,
+          "share": 0.005
+        },
+        {
+          "name": "void count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, unsigned long, bool)",
+          "category": "moe",
+          "ms_per_step": 0.26,
+          "calls_per_step": 40.0,
+          "share": 0.004
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, false>(std:",
+          "category": "quant",
+          "ms_per_step": 0.25,
+          "calls_per_step": 80.0,
+          "share": 0.004
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&",
+          "category": "copy / memset",
+          "ms_per_step": 0.238,
+          "calls_per_step": 62.0,
+          "share": 0.004
+        },
+        {
+          "name": "_moe_sum_reduce_kernel",
+          "category": "moe",
+          "ms_per_step": 0.236,
+          "calls_per_step": 40.0,
+          "share": 0.004
+        },
+        {
+          "name": "memcpy128_aligned",
+          "category": "copy / memset",
+          "ms_per_step": 0.232,
+          "calls_per_step": 42.0,
+          "share": 0.004
+        },
+        {
+          "name": "nvjet_sm90_tst_64x24_64x16_1x4_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.21,
+          "calls_per_step": 30.0,
+          "share": 0.003
+        },
+        {
+          "name": "fused_gdn_gating_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.204,
+          "calls_per_step": 30.0,
+          "share": 0.003
+        },
+        {
+          "name": "void sglang::fast_topk_detail::fast_topk_kernel<512, true>(sglang::fast_topk_detail::FastTopKParams)",
+          "category": "sparse indexer",
+          "ms_per_step": 0.179,
+          "calls_per_step": 20.0,
+          "share": 0.003
+        },
+        {
+          "name": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.174,
+          "calls_per_step": 41.0,
+          "share": 0.003
+        },
+        {
+          "name": "kernel_kernel",
+          "category": "other",
+          "ms_per_step": 0.173,
+          "calls_per_step": 20.0,
+          "share": 0.003
+        },
+        {
+          "name": "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexQPrepParams)",
+          "category": "other",
+          "ms_per_step": 0.16,
+          "calls_per_step": 20.0,
+          "share": 0.003
+        },
+        {
+          "name": "triton_poi_fused_div_silu_0",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.157,
+          "calls_per_step": 81.0,
+          "share": 0.003
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, false, false, false, false, false>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.156,
+          "calls_per_step": 80.0,
+          "share": 0.003
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&",
+          "category": "copy / memset",
+          "ms_per_step": 0.155,
+          "calls_per_step": 31.0,
+          "share": 0.002
+        },
+        {
+          "name": "_fused_sigmoid_mul_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.135,
+          "calls_per_step": 20.0,
+          "share": 0.002
+        },
+        {
+          "name": "_expand_qsa_block_indices_kernel",
+          "category": "other",
+          "ms_per_step": 0.133,
+          "calls_per_step": 20.0,
+          "share": 0.002
+        },
+        {
+          "name": "_moe_align_small_numel_kernel",
+          "category": "moe",
+          "ms_per_step": 0.132,
+          "calls_per_step": 40.0,
+          "share": 0.002
+        },
+        {
+          "name": "Memset (Device)",
+          "category": "copy / memset",
+          "ms_per_step": 0.127,
+          "calls_per_step": 124.0,
+          "share": 0.002
+        },
+        {
+          "name": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.123,
+          "calls_per_step": 30.0,
+          "share": 0.002
+        },
+        {
+          "name": "chunk_local_cumsum_scalar_kernel",
+          "category": "other",
+          "ms_per_step": 0.123,
+          "calls_per_step": 30.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_128x272_64x4_2x1_v_bz_coopA_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.12,
+          "calls_per_step": 2.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_64x168_64x7_2x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.116,
+          "calls_per_step": 10.0,
+          "share": 0.002
+        },
+        {
+          "name": "_rope_tail_fake_quant_fp4_kernel",
+          "category": "quant",
+          "ms_per_step": 0.106,
+          "calls_per_step": 40.0,
+          "share": 0.002
+        }
+      ]
+    },
+    "8192": {
+      "ttft_ms_profiled": 275.7,
+      "steps": 1,
+      "span_ms": 263.6,
+      "gpu_busy_frac": 0.771,
+      "kernel_ms_per_step": 210.118,
+      "categories_ms_per_step": {
+        "moe": 49.216,
+        "dense gemm": 48.121,
+        "attention": 35.888,
+        "gdn / linear attn": 23.601,
+        "norm / act / rope": 18.052,
+        "hyper-connections": 11.069,
+        "copy / memset": 9.163,
+        "other": 5.939,
+        "n-gram (PLE) lookup": 4.781,
+        "quant": 2.323,
+        "sparse indexer": 1.952,
+        "sampling / logits": 0.014
+      },
+      "top_kernels": [
+        {
+          "name": "fused_moe_kernel",
+          "category": "moe",
+          "ms_per_step": 36.161,
+          "calls_per_step": 240.0,
+          "share": 0.172
+        },
+        {
+          "name": "_sparse_gqa_prefill",
+          "category": "attention",
+          "ms_per_step": 32.455,
+          "calls_per_step": 10.0,
+          "share": 0.154
+        },
+        {
+          "name": "nvjet_sm90_tst_192x192_64x4_2x1_v_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 19.062,
+          "calls_per_step": 40.0,
+          "share": 0.091
+        },
+        {
+          "name": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 15.656,
+          "calls_per_step": 202.0,
+          "share": 0.075
+        },
+        {
+          "name": "void sglang::hc_combine_kernel<4l, 2048l, true, __nv_bfloat16>(sglang::HcCombineParams)",
+          "category": "hyper-connections",
+          "ms_per_step": 10.196,
+          "calls_per_step": 240.0,
+          "share": 0.049
+        },
+        {
+          "name": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+          "category": "gdn / linear attn",
+          "ms_per_step": 8.629,
+          "calls_per_step": 60.0,
+          "share": 0.041
+        },
+        {
+          "name": "triton_poi_fused_mean_mul_sigmoid_view_1",
+          "category": "norm / act / rope",
+          "ms_per_step": 6.472,
+          "calls_per_step": 162.0,
+          "share": 0.031
+        },
+        {
+          "name": "void sglang::grouped_gemma_rmsnorm_kernel<2048l, true, __nv_bfloat16>(sglang::GroupedGemmaRMSNormParams)",
+          "category": "moe",
+          "ms_per_step": 5.699,
+          "calls_per_step": 252.0,
+          "share": 0.027
+        },
+        {
+          "name": "nvjet_sm90_tst_128x128_64x6_2x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 4.798,
+          "calls_per_step": 121.0,
+          "share": 0.023
+        },
+        {
+          "name": "_gather_ple_embedding_from_pinned_kernel",
+          "category": "n-gram (PLE) lookup",
+          "ms_per_step": 4.781,
+          "calls_per_step": 3.0,
+          "share": 0.023
+        },
+        {
+          "name": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 4.146,
+          "calls_per_step": 60.0,
+          "share": 0.02
+        },
+        {
+          "name": "_causal_conv1d_fwd_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 4.053,
+          "calls_per_step": 60.0,
+          "share": 0.019
+        },
+        {
+          "name": "chunk_fwd_kernel_o",
+          "category": "gdn / linear attn",
+          "ms_per_step": 3.782,
+          "calls_per_step": 60.0,
+          "share": 0.018
+        },
+        {
+          "name": "void moe_sum_reduce_warp_per_token_vec_kernel<8>(c10::BFloat16 const*, c10::BFloat16*, long, long, long, long, long, long, float)",
+          "category": "moe",
+          "ms_per_step": 3.128,
+          "calls_per_step": 80.0,
+          "share": 0.015
+        },
+        {
+          "name": "_sparse_gqa_chunk_prefill",
+          "category": "attention",
+          "ms_per_step": 2.958,
+          "calls_per_step": 10.0,
+          "share": 0.014
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, true, false, false, false, true>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 2.924,
+          "calls_per_step": 120.0,
+          "share": 0.014
+        },
+        {
+          "name": "_layer_norm_fwd_1pass_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 2.691,
+          "calls_per_step": 90.0,
+          "share": 0.013
+        },
+        {
+          "name": "recompute_w_u_fwd_kernel",
+          "category": "other",
+          "ms_per_step": 2.616,
+          "calls_per_step": 60.0,
+          "share": 0.012
+        },
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "category": "copy / memset",
+          "ms_per_step": 2.385,
+          "calls_per_step": 201.0,
+          "share": 0.011
+        },
+        {
+          "name": "fused_qkv_split_gdn_prefill_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 2.077,
+          "calls_per_step": 60.0,
+          "share": 0.01
+        },
+        {
+          "name": "_fused_qk_rmsnorm_rope_gate_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 1.959,
+          "calls_per_step": 30.0,
+          "share": 0.009
+        },
+        {
+          "name": "void sglang::fast_topk_detail::fast_topk_kernel<512, true>(sglang::fast_topk_detail::FastTopKParams)",
+          "category": "sparse indexer",
+          "ms_per_step": 1.952,
+          "calls_per_step": 30.0,
+          "share": 0.009
+        },
+        {
+          "name": "_fused_gate_sigmoid_mul_add_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 1.415,
+          "calls_per_step": 120.0,
+          "share": 0.007
+        },
+        {
+          "name": "void count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, unsigned long, bool)",
+          "category": "moe",
+          "ms_per_step": 1.366,
+          "calls_per_step": 80.0,
+          "share": 0.007
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, true>(std::",
+          "category": "quant",
+          "ms_per_step": 1.238,
+          "calls_per_step": 120.0,
+          "share": 0.006
+        },
+        {
+          "name": "l2norm_fwd_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 1.157,
+          "calls_per_step": 120.0,
+          "share": 0.006
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<c10::BFloa",
+          "category": "copy / memset",
+          "ms_per_step": 1.147,
+          "calls_per_step": 174.0,
+          "share": 0.005
+        },
+        {
+          "name": "void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scoring)1, __nv_bfloat16, float, false, true, false, false, 4u>(sgla",
+          "category": "moe",
+          "ms_per_step": 1.068,
+          "calls_per_step": 40.0,
+          "share": 0.005
+        },
+        {
+          "name": "nvjet_sm90_tst_192x128_64x5_1x2_h_bz_coopB_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 1.058,
+          "calls_per_step": 30.0,
+          "share": 0.005
+        },
+        {
+          "name": "void moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int, int, unsigned long, int*, bool, bool, int, int)",
+          "category": "moe",
+          "ms_per_step": 1.007,
+          "calls_per_step": 80.0,
+          "share": 0.005
+        },
+        {
+          "name": "nvjet_sm90_tst_128x64_64x8_4x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.939,
+          "calls_per_step": 80.0,
+          "share": 0.004
+        },
+        {
+          "name": "kernel_kernel",
+          "category": "other",
+          "ms_per_step": 0.9,
+          "calls_per_step": 30.0,
+          "share": 0.004
+        },
+        {
+          "name": "_hc_mix_persistent_kernel",
+          "category": "hyper-connections",
+          "ms_per_step": 0.872,
+          "calls_per_step": 81.0,
+          "share": 0.004
+        },
+        {
+          "name": "memcpy128_aligned",
+          "category": "copy / memset",
+          "ms_per_step": 0.845,
+          "calls_per_step": 84.0,
+          "share": 0.004
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, false>(std:",
+          "category": "quant",
+          "ms_per_step": 0.802,
+          "calls_per_step": 120.0,
+          "share": 0.004
+        },
+        {
+          "name": "nvjet_sm90_tst_512x8_64x3_2x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.723,
+          "calls_per_step": 3.0,
+          "share": 0.003
+        },
+        {
+          "name": "fused_gdn_gating_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.714,
+          "calls_per_step": 60.0,
+          "share": 0.003
+        },
+        {
+          "name": "nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.655,
+          "calls_per_step": 11.0,
+          "share": 0.003
+        },
+        {
+          "name": "nvjet_sm90_tst_64x64_64x13_2x4_h_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.648,
+          "calls_per_step": 81.0,
+          "share": 0.003
+        },
+        {
+          "name": "nvjet_sm90_tst_224x64_64x5_1x1_h_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.596,
+          "calls_per_step": 81.0,
+          "share": 0.003
+        },
+        {
+          "name": "nvjet_sm90_tst_128x8_64x12_4x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.586,
+          "calls_per_step": 40.0,
+          "share": 0.003
+        },
+        {
+          "name": "nvjet_sm90_tst_8x64_64x16_2x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.537,
+          "calls_per_step": 40.0,
+          "share": 0.003
+        },
+        {
+          "name": "nvjet_sm90_tst_8x64_64x16_4x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.521,
+          "calls_per_step": 50.0,
+          "share": 0.002
+        },
+        {
+          "name": "_fused_sigmoid_mul_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.514,
+          "calls_per_step": 30.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_512x64_64x2_2x1_v_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.48,
+          "calls_per_step": 10.0,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&",
+          "category": "copy / memset",
+          "ms_per_step": 0.465,
+          "calls_per_step": 122.0,
+          "share": 0.002
+        },
+        {
+          "name": "_expand_qsa_block_indices_kernel",
+          "category": "other",
+          "ms_per_step": 0.464,
+          "calls_per_step": 30.0,
+          "share": 0.002
+        },
+        {
+          "name": "triton_poi_fused_div_silu_0",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.454,
+          "calls_per_step": 162.0,
+          "share": 0.002
+        },
+        {
+          "name": "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexQPrepParams)",
+          "category": "other",
+          "ms_per_step": 0.446,
+          "calls_per_step": 30.0,
+          "share": 0.002
+        },
+        {
+          "name": "kernel_cutlass_kernel_sglangkernelsopsattentionflash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__tensor000o811121081_tensor000o111012_tensor000o1",
+          "category": "attention",
+          "ms_per_step": 0.433,
+          "calls_per_step": 10.0,
+          "share": 0.002
+        },
+        {
+          "name": "void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scoring)1, __nv_bfloat16, float, false, true, false, false, 1u>(sgla",
+          "category": "moe",
+          "ms_per_step": 0.42,
+          "calls_per_step": 80.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_80x64_64x11_2x4_h_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.413,
+          "calls_per_step": 40.0,
+          "share": 0.002
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, false, false, false, false, false>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.387,
+          "calls_per_step": 120.0,
+          "share": 0.002
+        },
+        {
+          "name": "_qwen4_varlen_conv_kernel",
+          "category": "other",
+          "ms_per_step": 0.381,
+          "calls_per_step": 2.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_64x80_64x11_1x4_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.366,
+          "calls_per_step": 30.0,
+          "share": 0.002
+        },
+        {
+          "name": "chunk_local_cumsum_scalar_kernel",
+          "category": "other",
+          "ms_per_step": 0.354,
+          "calls_per_step": 60.0,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<ch",
+          "category": "copy / memset",
+          "ms_per_step": 0.344,
+          "calls_per_step": 20.0,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&",
+          "category": "copy / memset",
+          "ms_per_step": 0.29,
+          "calls_per_step": 62.0,
+          "share": 0.001
+        },
+        {
+          "name": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.287,
+          "calls_per_step": 40.0,
+          "share": 0.001
+        },
+        {
+          "name": "_rope_tail_fake_quant_fp4_kernel",
+          "category": "quant",
+          "ms_per_step": 0.283,
+          "calls_per_step": 60.0,
+          "share": 0.001
+        }
+      ]
+    },
+    "16384": {
+      "ttft_ms_profiled": 486.5,
+      "steps": 1,
+      "span_ms": 466.3,
+      "gpu_busy_frac": 0.849,
+      "kernel_ms_per_step": 406.046,
+      "categories_ms_per_step": {
+        "moe": 92.02,
+        "dense gemm": 90.029,
+        "attention": 75.683,
+        "gdn / linear attn": 45.902,
+        "norm / act / rope": 34.358,
+        "hyper-connections": 20.261,
+        "copy / memset": 16.861,
+        "other": 12.12,
+        "n-gram (PLE) lookup": 9.538,
+        "sparse indexer": 4.994,
+        "quant": 4.262,
+        "sampling / logits": 0.017
+      },
+      "top_kernels": [
+        {
+          "name": "fused_moe_kernel",
+          "category": "moe",
+          "ms_per_step": 67.198,
+          "calls_per_step": 320.0,
+          "share": 0.165
+        },
+        {
+          "name": "_sparse_gqa_chunk_prefill",
+          "category": "attention",
+          "ms_per_step": 42.682,
+          "calls_per_step": 20.0,
+          "share": 0.105
+        },
+        {
+          "name": "nvjet_sm90_tst_192x192_64x4_2x1_v_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 38.207,
+          "calls_per_step": 80.0,
+          "share": 0.094
+        },
+        {
+          "name": "_sparse_gqa_prefill",
+          "category": "attention",
+          "ms_per_step": 32.525,
+          "calls_per_step": 10.0,
+          "share": 0.08
+        },
+        {
+          "name": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 31.391,
+          "calls_per_step": 404.0,
+          "share": 0.077
+        },
+        {
+          "name": "void sglang::hc_combine_kernel<4l, 2048l, true, __nv_bfloat16>(sglang::HcCombineParams)",
+          "category": "hyper-connections",
+          "ms_per_step": 19.386,
+          "calls_per_step": 320.0,
+          "share": 0.048
+        },
+        {
+          "name": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+          "category": "gdn / linear attn",
+          "ms_per_step": 17.126,
+          "calls_per_step": 90.0,
+          "share": 0.042
+        },
+        {
+          "name": "triton_poi_fused_mean_mul_sigmoid_view_1",
+          "category": "norm / act / rope",
+          "ms_per_step": 12.84,
+          "calls_per_step": 243.0,
+          "share": 0.032
+        },
+        {
+          "name": "void sglang::grouped_gemma_rmsnorm_kernel<2048l, true, __nv_bfloat16>(sglang::GroupedGemmaRMSNormParams)",
+          "category": "moe",
+          "ms_per_step": 11.098,
+          "calls_per_step": 336.0,
+          "share": 0.027
+        },
+        {
+          "name": "nvjet_sm90_tst_128x128_64x6_2x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 9.63,
+          "calls_per_step": 242.0,
+          "share": 0.024
+        },
+        {
+          "name": "_gather_ple_embedding_from_pinned_kernel",
+          "category": "n-gram (PLE) lookup",
+          "ms_per_step": 9.538,
+          "calls_per_step": 4.0,
+          "share": 0.023
+        },
+        {
+          "name": "_causal_conv1d_fwd_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 7.985,
+          "calls_per_step": 90.0,
+          "share": 0.02
+        },
+        {
+          "name": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 7.589,
+          "calls_per_step": 90.0,
+          "share": 0.019
+        },
+        {
+          "name": "chunk_fwd_kernel_o",
+          "category": "gdn / linear attn",
+          "ms_per_step": 7.489,
+          "calls_per_step": 90.0,
+          "share": 0.018
+        },
+        {
+          "name": "void moe_sum_reduce_warp_per_token_vec_kernel<8>(c10::BFloat16 const*, c10::BFloat16*, long, long, long, long, long, long, float)",
+          "category": "moe",
+          "ms_per_step": 6.124,
+          "calls_per_step": 120.0,
+          "share": 0.015
+        },
+        {
+          "name": "_layer_norm_fwd_1pass_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 5.264,
+          "calls_per_step": 120.0,
+          "share": 0.013
+        },
+        {
+          "name": "recompute_w_u_fwd_kernel",
+          "category": "other",
+          "ms_per_step": 5.094,
+          "calls_per_step": 90.0,
+          "share": 0.013
+        },
+        {
+          "name": "void sglang::fast_topk_detail::fast_topk_kernel<512, true>(sglang::fast_topk_detail::FastTopKParams)",
+          "category": "sparse indexer",
+          "ms_per_step": 4.994,
+          "calls_per_step": 40.0,
+          "share": 0.012
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, true, false, false, false, true>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 4.857,
+          "calls_per_step": 160.0,
+          "share": 0.012
+        },
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "category": "copy / memset",
+          "ms_per_step": 4.443,
+          "calls_per_step": 301.0,
+          "share": 0.011
+        },
+        {
+          "name": "fused_qkv_split_gdn_prefill_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 4.13,
+          "calls_per_step": 90.0,
+          "share": 0.01
+        },
+        {
+          "name": "_fused_qk_rmsnorm_rope_gate_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 3.85,
+          "calls_per_step": 40.0,
+          "share": 0.009
+        },
+        {
+          "name": "_fused_gate_sigmoid_mul_add_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 2.674,
+          "calls_per_step": 160.0,
+          "share": 0.007
+        },
+        {
+          "name": "void count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, unsigned long, bool)",
+          "category": "moe",
+          "ms_per_step": 2.63,
+          "calls_per_step": 120.0,
+          "share": 0.006
+        },
+        {
+          "name": "kernel_kernel",
+          "category": "other",
+          "ms_per_step": 2.598,
+          "calls_per_step": 40.0,
+          "share": 0.006
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, true>(std::",
+          "category": "quant",
+          "ms_per_step": 2.317,
+          "calls_per_step": 160.0,
+          "share": 0.006
+        },
+        {
+          "name": "l2norm_fwd_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 2.25,
+          "calls_per_step": 180.0,
+          "share": 0.006
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<c10::BFloa",
+          "category": "copy / memset",
+          "ms_per_step": 2.194,
+          "calls_per_step": 235.0,
+          "share": 0.005
+        },
+        {
+          "name": "void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scoring)1, __nv_bfloat16, float, false, true, false, false, 4u>(sgla",
+          "category": "moe",
+          "ms_per_step": 2.139,
+          "calls_per_step": 80.0,
+          "share": 0.005
+        },
+        {
+          "name": "void moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int, int, unsigned long, int*, bool, bool, int, int)",
+          "category": "moe",
+          "ms_per_step": 1.904,
+          "calls_per_step": 120.0,
+          "share": 0.005
+        },
+        {
+          "name": "memcpy128_aligned",
+          "category": "copy / memset",
+          "ms_per_step": 1.643,
+          "calls_per_step": 126.0,
+          "share": 0.004
+        },
+        {
+          "name": "nvjet_sm90_tst_192x192_64x4_1x2_h_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 1.526,
+          "calls_per_step": 30.0,
+          "share": 0.004
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, false>(std:",
+          "category": "quant",
+          "ms_per_step": 1.427,
+          "calls_per_step": 160.0,
+          "share": 0.004
+        },
+        {
+          "name": "fused_gdn_gating_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 1.383,
+          "calls_per_step": 90.0,
+          "share": 0.003
+        },
+        {
+          "name": "nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 1.309,
+          "calls_per_step": 22.0,
+          "share": 0.003
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<ch",
+          "category": "copy / memset",
+          "ms_per_step": 1.023,
+          "calls_per_step": 30.0,
+          "share": 0.003
+        },
+        {
+          "name": "_fused_sigmoid_mul_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.999,
+          "calls_per_step": 40.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_512x8_64x3_2x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.963,
+          "calls_per_step": 4.0,
+          "share": 0.002
+        },
+        {
+          "name": "_expand_qsa_block_indices_kernel",
+          "category": "other",
+          "ms_per_step": 0.882,
+          "calls_per_step": 40.0,
+          "share": 0.002
+        },
+        {
+          "name": "_hc_mix_persistent_kernel",
+          "category": "hyper-connections",
+          "ms_per_step": 0.875,
+          "calls_per_step": 81.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_64x64_64x13_4x2_h_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.82,
+          "calls_per_step": 81.0,
+          "share": 0.002
+        },
+        {
+          "name": "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexQPrepParams)",
+          "category": "other",
+          "ms_per_step": 0.819,
+          "calls_per_step": 40.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_96x128_64x7_2x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.809,
+          "calls_per_step": 40.0,
+          "share": 0.002
+        },
+        {
+          "name": "triton_poi_fused_div_silu_0",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.808,
+          "calls_per_step": 243.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_128x192_64x5_2x1_v_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.801,
+          "calls_per_step": 82.0,
+          "share": 0.002
+        },
+        {
+          "name": "_qwen4_varlen_conv_kernel",
+          "category": "other",
+          "ms_per_step": 0.76,
+          "calls_per_step": 3.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_64x80_64x11_1x4_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.729,
+          "calls_per_step": 60.0,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&",
+          "category": "copy / memset",
+          "ms_per_step": 0.701,
+          "calls_per_step": 182.0,
+          "share": 0.002
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, false, false, false, false, false>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.665,
+          "calls_per_step": 160.0,
+          "share": 0.002
+        },
+        {
+          "name": "chunk_local_cumsum_scalar_kernel",
+          "category": "other",
+          "ms_per_step": 0.657,
+          "calls_per_step": 90.0,
+          "share": 0.002
+        },
+        {
+          "name": "nvjet_sm90_tst_128x8_64x12_4x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.589,
+          "calls_per_step": 40.0,
+          "share": 0.001
+        },
+        {
+          "name": "void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scoring)1, __nv_bfloat16, float, false, true, false, false, 1u>(sgla",
+          "category": "moe",
+          "ms_per_step": 0.558,
+          "calls_per_step": 80.0,
+          "share": 0.001
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambd",
+          "category": "copy / memset",
+          "ms_per_step": 0.545,
+          "calls_per_step": 3.0,
+          "share": 0.001
+        },
+        {
+          "name": "nvjet_sm90_tst_8x64_64x16_2x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.537,
+          "calls_per_step": 40.0,
+          "share": 0.001
+        },
+        {
+          "name": "nvjet_sm90_tst_8x64_64x16_4x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.523,
+          "calls_per_step": 50.0,
+          "share": 0.001
+        },
+        {
+          "name": "_rope_tail_fake_quant_fp4_kernel",
+          "category": "quant",
+          "ms_per_step": 0.518,
+          "calls_per_step": 80.0,
+          "share": 0.001
+        },
+        {
+          "name": "nvjet_sm90_tst_64x96_64x10_2x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.507,
+          "calls_per_step": 40.0,
+          "share": 0.001
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native",
+          "category": "copy / memset",
+          "ms_per_step": 0.464,
+          "calls_per_step": 8.0,
+          "share": 0.001
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&",
+          "category": "copy / memset",
+          "ms_per_step": 0.445,
+          "calls_per_step": 93.0,
+          "share": 0.001
+        },
+        {
+          "name": "kernel_cutlass_kernel_sglangkernelsopsattentionflash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__tensor000o811121081_tensor000o111012_tensor000o1",
+          "category": "attention",
+          "ms_per_step": 0.434,
+          "calls_per_step": 10.0,
+          "share": 0.001
+        }
+      ]
+    }
+  },
+  "decode_traces": {
+    "64": {
+      "ramp_s": 2.0,
+      "clean_step_ms": 11.87,
+      "profiled_step_ms": 12.45,
+      "profiled_steps": 230.7,
+      "profile_window_s": 3.0,
+      "steps": 230.7,
+      "span_ms": 3025.8,
+      "gpu_busy_frac": 0.983,
+      "kernel_ms_per_step": 14.46,
+      "categories_ms_per_step": {
+        "moe": 4.903,
+        "dense gemm": 3.316,
+        "attention": 2.102,
+        "gdn / linear attn": 1.418,
+        "norm / act / rope": 1.087,
+        "hyper-connections": 0.618,
+        "copy / memset": 0.463,
+        "other": 0.256,
+        "quant": 0.185,
+        "sampling / logits": 0.046,
+        "n-gram (PLE) lookup": 0.042,
+        "sparse indexer": 0.024
+      },
+      "top_kernels": [
+        {
+          "name": "fused_moe_kernel",
+          "category": "moe",
+          "ms_per_step": 4.265,
+          "calls_per_step": 84.3,
+          "share": 0.295
+        },
+        {
+          "name": "_compact_kv",
+          "category": "attention",
+          "ms_per_step": 1.358,
+          "calls_per_step": 10.5,
+          "share": 0.094
+        },
+        {
+          "name": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 1.215,
+          "calls_per_step": 31.6,
+          "share": 0.084
+        },
+        {
+          "name": "kernel_cutlass_kernel_sglangkernelsopsattentionflash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__tensor000o811121081_tensor000o111012_tensor000o1",
+          "category": "attention",
+          "ms_per_step": 0.744,
+          "calls_per_step": 10.5,
+          "share": 0.051
+        },
+        {
+          "name": "void sglang::hc_combine_kernel<4l, 2048l, true, __nv_bfloat16>(sglang::HcCombineParams)",
+          "category": "hyper-connections",
+          "ms_per_step": 0.618,
+          "calls_per_step": 84.3,
+          "share": 0.043
+        },
+        {
+          "name": "nvjet_sm90_tst_128x64_64x8_4x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.541,
+          "calls_per_step": 31.6,
+          "share": 0.037
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, true, false, false, false, true>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.52,
+          "calls_per_step": 42.1,
+          "share": 0.036
+        },
+        {
+          "name": "nvjet_sm90_tst_64x32_64x16_4x2_h_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.444,
+          "calls_per_step": 85.3,
+          "share": 0.031
+        },
+        {
+          "name": "nvjet_sm90_tst_64x8_64x16_1x2_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.408,
+          "calls_per_step": 42.1,
+          "share": 0.028
+        },
+        {
+          "name": "nvjet_sm90_tst_88x64_64x11_4x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.375,
+          "calls_per_step": 85.3,
+          "share": 0.026
+        },
+        {
+          "name": "nvjet_sm90_tst_64x64_64x13_4x1_v_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.359,
+          "calls_per_step": 42.1,
+          "share": 0.025
+        },
+        {
+          "name": "nvjet_sm90_tst_64x8_64x16_2x4_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.333,
+          "calls_per_step": 52.7,
+          "share": 0.023
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, fals",
+          "category": "dense gemm",
+          "ms_per_step": 0.27,
+          "calls_per_step": 127.5,
+          "share": 0.019
+        },
+        {
+          "name": "nvjet_sm90_tst_384x64_64x3_2x1_v_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.26,
+          "calls_per_step": 1.0,
+          "share": 0.018
+        },
+        {
+          "name": "_fused_qkvzba_causal_conv1d_update_contiguous_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.197,
+          "calls_per_step": 31.6,
+          "share": 0.014
+        },
+        {
+          "name": "nvjet_sm90_tst_24x64_64x16_4x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.175,
+          "calls_per_step": 43.2,
+          "share": 0.012
+        },
+        {
+          "name": "void sglang::grouped_gemma_rmsnorm_kernel<2048l, true, __nv_bfloat16>(sglang::GroupedGemmaRMSNormParams)",
+          "category": "moe",
+          "ms_per_step": 0.172,
+          "calls_per_step": 88.5,
+          "share": 0.012
+        },
+        {
+          "name": "triton_poi_fused_mean_mul_sigmoid_view_1",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.142,
+          "calls_per_step": 85.3,
+          "share": 0.01
+        },
+        {
+          "name": "nvjet_sm90_tst_96x64_64x10_4x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.137,
+          "calls_per_step": 10.5,
+          "share": 0.01
+        },
+        {
+          "name": "void moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int, int, unsigned long, int*, bool, bool, int, int)",
+          "category": "moe",
+          "ms_per_step": 0.123,
+          "calls_per_step": 42.1,
+          "share": 0.009
+        },
+        {
+          "name": "void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scoring)1, __nv_bfloat16, float, false, true, false, false, 1u>(sgla",
+          "category": "moe",
+          "ms_per_step": 0.122,
+          "calls_per_step": 42.1,
+          "share": 0.008
+        },
+        {
+          "name": "void count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, unsigned long, bool)",
+          "category": "moe",
+          "ms_per_step": 0.117,
+          "calls_per_step": 42.1,
+          "share": 0.008
+        },
+        {
+          "name": "void moe_sum_reduce_kernel<c10::BFloat16, 8>(c10::BFloat16 const*, c10::BFloat16*, long, long, long, long, long, at::OpMathType<c10::BFloat16>::type)",
+          "category": "moe",
+          "ms_per_step": 0.104,
+          "calls_per_step": 42.1,
+          "share": 0.007
+        },
+        {
+          "name": "triton_poi_fused_div_silu_0",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.104,
+          "calls_per_step": 85.3,
+          "share": 0.007
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<float>, st",
+          "category": "copy / memset",
+          "ms_per_step": 0.094,
+          "calls_per_step": 2.1,
+          "share": 0.007
+        },
+        {
+          "name": "_fused_gate_sigmoid_mul_add_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.093,
+          "calls_per_step": 42.1,
+          "share": 0.006
+        },
+        {
+          "name": "_layer_norm_fwd_1pass_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.085,
+          "calls_per_step": 31.6,
+          "share": 0.006
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, true>(std::",
+          "category": "quant",
+          "ms_per_step": 0.083,
+          "calls_per_step": 42.1,
+          "share": 0.006
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, false>(std:",
+          "category": "quant",
+          "ms_per_step": 0.067,
+          "calls_per_step": 42.1,
+          "share": 0.005
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, false, false, false, false, false>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.063,
+          "calls_per_step": 42.1,
+          "share": 0.004
+        },
+        {
+          "name": "_fused_qk_rmsnorm_rope_gate_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.059,
+          "calls_per_step": 10.5,
+          "share": 0.004
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambd",
+          "category": "copy / memset",
+          "ms_per_step": 0.055,
+          "calls_per_step": 1.0,
+          "share": 0.004
+        },
+        {
+          "name": "memcpy32_post",
+          "category": "copy / memset",
+          "ms_per_step": 0.052,
+          "calls_per_step": 42.1,
+          "share": 0.004
+        },
+        {
+          "name": "void sglang::qsa_index_k_compress_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexKCompressParams)",
+          "category": "other",
+          "ms_per_step": 0.051,
+          "calls_per_step": 10.5,
+          "share": 0.004
+        },
+        {
+          "name": "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexQPrepParams)",
+          "category": "other",
+          "ms_per_step": 0.043,
+          "calls_per_step": 10.5,
+          "share": 0.003
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)",
+          "category": "copy / memset",
+          "ms_per_step": 0.042,
+          "calls_per_step": 4.2,
+          "share": 0.003
+        },
+        {
+          "name": "_gather_ple_embedding_from_pinned_kernel",
+          "category": "n-gram (PLE) lookup",
+          "ms_per_step": 0.042,
+          "calls_per_step": 1.1,
+          "share": 0.003
+        },
+        {
+          "name": "_rope_tail_fake_quant_fp4_kernel",
+          "category": "quant",
+          "ms_per_step": 0.035,
+          "calls_per_step": 21.1,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 2, 128, 1, 16, 8>(char*,",
+          "category": "copy / memset",
+          "ms_per_step": 0.033,
+          "calls_per_step": 1.1,
+          "share": 0.002
+        },
+        {
+          "name": "_qsa_graph_row_metadata_kernel",
+          "category": "other",
+          "ms_per_step": 0.033,
+          "calls_per_step": 1.1,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<float>, std::array",
+          "category": "copy / memset",
+          "ms_per_step": 0.031,
+          "calls_per_step": 3.1,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::opera",
+          "category": "copy / memset",
+          "ms_per_step": 0.027,
+          "calls_per_step": 10.5,
+          "share": 0.002
+        },
+        {
+          "name": "kernel_kernel",
+          "category": "other",
+          "ms_per_step": 0.025,
+          "calls_per_step": 10.5,
+          "share": 0.002
+        },
+        {
+          "name": "softcap_inplace_logits_kernel",
+          "category": "sampling / logits",
+          "ms_per_step": 0.024,
+          "calls_per_step": 1.0,
+          "share": 0.002
+        },
+        {
+          "name": "void sglang::fast_topk_detail::fast_topk_kernel<512, true>(sglang::fast_topk_detail::FastTopKParams)",
+          "category": "sparse indexer",
+          "ms_per_step": 0.024,
+          "calls_per_step": 10.5,
+          "share": 0.002
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&",
+          "category": "copy / memset",
+          "ms_per_step": 0.024,
+          "calls_per_step": 1.1,
+          "share": 0.002
+        },
+        {
+          "name": "_expand_qsa_block_indices_kernel",
+          "category": "other",
+          "ms_per_step": 0.021,
+          "calls_per_step": 10.5,
+          "share": 0.001
+        },
+        {
+          "name": "void sglang::argmax_kernel<float, long, true>(sglang::ArgMaxParams)",
+          "category": "sampling / logits",
+          "ms_per_step": 0.021,
+          "calls_per_step": 1.0,
+          "share": 0.001
+        },
+        {
+          "name": "_qwen4_short_conv_state_kernel",
+          "category": "other",
+          "ms_per_step": 0.019,
+          "calls_per_step": 1.1,
+          "share": 0.001
+        },
+        {
+          "name": "_fused_sigmoid_mul_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.019,
+          "calls_per_step": 10.5,
+          "share": 0.001
+        },
+        {
+          "name": "void sglang::store_kvcache_kernel<1024l, 1024l, 64u, true, long>(sglang::StoreKVCacheParams)",
+          "category": "other",
+          "ms_per_step": 0.015,
+          "calls_per_step": 10.5,
+          "share": 0.001
+        },
+        {
+          "name": "_fa2_valid_counts",
+          "category": "other",
+          "ms_per_step": 0.014,
+          "calls_per_step": 10.5,
+          "share": 0.001
+        },
+        {
+          "name": "nvjet_sm90_tst_72x64_64x12_4x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.012,
+          "calls_per_step": 1.1,
+          "share": 0.001
+        },
+        {
+          "name": "_fa2_prefix_sum",
+          "category": "other",
+          "ms_per_step": 0.012,
+          "calls_per_step": 10.5,
+          "share": 0.001
+        },
+        {
+          "name": "Memcpy HtoD (Pinned -> Device)",
+          "category": "copy / memset",
+          "ms_per_step": 0.01,
+          "calls_per_step": 3.2,
+          "share": 0.001
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul>, false>(int, at::native::CUDAFunctorOnSelf_add",
+          "category": "copy / memset",
+          "ms_per_step": 0.009,
+          "calls_per_step": 4.2,
+          "share": 0.001
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel_generic<c10::BFloat16, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch",
+          "category": "other",
+          "ms_per_step": 0.008,
+          "calls_per_step": 1.1,
+          "share": 0.001
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native",
+          "category": "copy / memset",
+          "ms_per_step": 0.007,
+          "calls_per_step": 2.1,
+          "share": 0.001
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<long>, std::array<c",
+          "category": "copy / memset",
+          "ms_per_step": 0.007,
+          "calls_per_step": 6.3,
+          "share": 0.0
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<8> >(at::TensorIterator&",
+          "category": "copy / memset",
+          "ms_per_step": 0.007,
+          "calls_per_step": 4.2,
+          "share": 0.0
+        }
+      ]
+    },
+    "192": {
+      "ramp_s": 6.0,
+      "clean_step_ms": 19.93,
+      "profiled_step_ms": 20.71,
+      "profiled_steps": 142.9,
+      "profile_window_s": 3.0,
+      "steps": 142.9,
+      "span_ms": 3043.2,
+      "gpu_busy_frac": 0.988,
+      "kernel_ms_per_step": 22.594,
+      "categories_ms_per_step": {
+        "moe": 6.274,
+        "attention": 5.165,
+        "gdn / linear attn": 3.935,
+        "dense gemm": 3.546,
+        "norm / act / rope": 1.248,
+        "copy / memset": 0.933,
+        "hyper-connections": 0.64,
+        "other": 0.4,
+        "quant": 0.21,
+        "sampling / logits": 0.123,
+        "n-gram (PLE) lookup": 0.098,
+        "sparse indexer": 0.021
+      },
+      "top_kernels": [
+        {
+          "name": "fused_moe_kernel",
+          "category": "moe",
+          "ms_per_step": 5.553,
+          "calls_per_step": 81.7,
+          "share": 0.246
+        },
+        {
+          "name": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 3.495,
+          "calls_per_step": 30.7,
+          "share": 0.155
+        },
+        {
+          "name": "_compact_kv",
+          "category": "attention",
+          "ms_per_step": 3.44,
+          "calls_per_step": 10.2,
+          "share": 0.152
+        },
+        {
+          "name": "kernel_cutlass_kernel_sglangkernelsopsattentionflash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__tensor000o811121081_tensor000o111012_tensor000o1",
+          "category": "attention",
+          "ms_per_step": 1.725,
+          "calls_per_step": 10.2,
+          "share": 0.076
+        },
+        {
+          "name": "nvjet_sm90_tst_64x64_64x13_4x1_v_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.648,
+          "calls_per_step": 82.8,
+          "share": 0.029
+        },
+        {
+          "name": "void sglang::hc_combine_kernel<4l, 2048l, true, __nv_bfloat16>(sglang::HcCombineParams)",
+          "category": "hyper-connections",
+          "ms_per_step": 0.64,
+          "calls_per_step": 81.7,
+          "share": 0.028
+        },
+        {
+          "name": "nvjet_sm90_tst_192x96_64x5_1x2_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.601,
+          "calls_per_step": 30.7,
+          "share": 0.027
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, true, false, false, false, true>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.545,
+          "calls_per_step": 40.9,
+          "share": 0.024
+        },
+        {
+          "name": "nvjet_sm90_tst_64x32_64x16_4x2_h_bz_splitK_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.534,
+          "calls_per_step": 82.8,
+          "share": 0.024
+        },
+        {
+          "name": "nvjet_sm90_tst_128x96_64x7_1x2_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.421,
+          "calls_per_step": 83.8,
+          "share": 0.019
+        },
+        {
+          "name": "nvjet_sm90_tst_64x32_64x16_4x2_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.419,
+          "calls_per_step": 40.9,
+          "share": 0.019
+        },
+        {
+          "name": "_fused_qkvzba_causal_conv1d_update_contiguous_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.418,
+          "calls_per_step": 30.7,
+          "share": 0.019
+        },
+        {
+          "name": "nvjet_sm90_tst_192x192_64x4_2x1_v_bz_coopB_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.298,
+          "calls_per_step": 1.0,
+          "share": 0.013
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<float>, st",
+          "category": "copy / memset",
+          "ms_per_step": 0.268,
+          "calls_per_step": 2.0,
+          "share": 0.012
+        },
+        {
+          "name": "nvjet_sm90_tst_64x8_64x16_2x4_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.231,
+          "calls_per_step": 40.9,
+          "share": 0.01
+        },
+        {
+          "name": "void sglang::grouped_gemma_rmsnorm_kernel<2048l, true, __nv_bfloat16>(sglang::GroupedGemmaRMSNormParams)",
+          "category": "moe",
+          "ms_per_step": 0.215,
+          "calls_per_step": 85.8,
+          "share": 0.01
+        },
+        {
+          "name": "triton_poi_fused_mean_mul_sigmoid_view_1",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.199,
+          "calls_per_step": 82.8,
+          "share": 0.009
+        },
+        {
+          "name": "nvjet_sm90_tst_224x64_64x5_2x1_v_bz_TNN",
+          "category": "dense gemm",
+          "ms_per_step": 0.177,
+          "calls_per_step": 10.2,
+          "share": 0.008
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambd",
+          "category": "copy / memset",
+          "ms_per_step": 0.154,
+          "calls_per_step": 1.0,
+          "share": 0.007
+        },
+        {
+          "name": "void moe_sum_reduce_kernel_warp_token_topk<c10::BFloat16, 8, 4>(c10::BFloat16 const*, c10::BFloat16*, long, long, long, long, long, at::OpMathType<c10::BFloat16",
+          "category": "moe",
+          "ms_per_step": 0.152,
+          "calls_per_step": 40.9,
+          "share": 0.007
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, fals",
+          "category": "dense gemm",
+          "ms_per_step": 0.137,
+          "calls_per_step": 82.8,
+          "share": 0.006
+        },
+        {
+          "name": "void moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int, int, unsigned long, int*, bool, bool, int, int)",
+          "category": "moe",
+          "ms_per_step": 0.131,
+          "calls_per_step": 40.9,
+          "share": 0.006
+        },
+        {
+          "name": "_layer_norm_fwd_1pass_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.119,
+          "calls_per_step": 30.7,
+          "share": 0.005
+        },
+        {
+          "name": "void count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, unsigned long, bool)",
+          "category": "moe",
+          "ms_per_step": 0.113,
+          "calls_per_step": 40.9,
+          "share": 0.005
+        },
+        {
+          "name": "void sglang::moe::route_warp::route_warp_kernel<256u, 8u, 1u, 1u, (sglang::moe::route_warp::Scoring)1, __nv_bfloat16, float, false, true, false, false, 1u>(sgla",
+          "category": "moe",
+          "ms_per_step": 0.11,
+          "calls_per_step": 40.9,
+          "share": 0.005
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)",
+          "category": "copy / memset",
+          "ms_per_step": 0.107,
+          "calls_per_step": 4.1,
+          "share": 0.005
+        },
+        {
+          "name": "triton_poi_fused_div_silu_0",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.102,
+          "calls_per_step": 82.8,
+          "share": 0.005
+        },
+        {
+          "name": "_fused_gate_sigmoid_mul_add_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.101,
+          "calls_per_step": 40.9,
+          "share": 0.004
+        },
+        {
+          "name": "_gather_ple_embedding_from_pinned_kernel",
+          "category": "n-gram (PLE) lookup",
+          "ms_per_step": 0.098,
+          "calls_per_step": 1.0,
+          "share": 0.004
+        },
+        {
+          "name": "_fused_qk_rmsnorm_rope_gate_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.092,
+          "calls_per_step": 10.2,
+          "share": 0.004
+        },
+        {
+          "name": "_qsa_graph_row_metadata_kernel",
+          "category": "other",
+          "ms_per_step": 0.092,
+          "calls_per_step": 1.0,
+          "share": 0.004
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, true>(std::",
+          "category": "quant",
+          "ms_per_step": 0.088,
+          "calls_per_step": 40.9,
+          "share": 0.004
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<float>, std::array",
+          "category": "copy / memset",
+          "ms_per_step": 0.086,
+          "calls_per_step": 3.1,
+          "share": 0.004
+        },
+        {
+          "name": "void sglang::per_token_group_quant_flat_kernel<sglang::QuantTrait<__nv_bfloat16, __nv_fp8_e4m3, 128u, false, false, true, true, false, false>, true, false>(std:",
+          "category": "quant",
+          "ms_per_step": 0.085,
+          "calls_per_step": 40.9,
+          "share": 0.004
+        },
+        {
+          "name": "nvjet_sm90_tst_64x24_64x16_2x4_h_bz_TNT",
+          "category": "dense gemm",
+          "ms_per_step": 0.08,
+          "calls_per_step": 10.2,
+          "share": 0.004
+        },
+        {
+          "name": "softcap_inplace_logits_kernel",
+          "category": "sampling / logits",
+          "ms_per_step": 0.071,
+          "calls_per_step": 1.0,
+          "share": 0.003
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<2> >(at::TensorIterator&",
+          "category": "copy / memset",
+          "ms_per_step": 0.063,
+          "calls_per_step": 1.0,
+          "share": 0.003
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 2, 128, 1, 16, 8>(char*,",
+          "category": "copy / memset",
+          "ms_per_step": 0.061,
+          "calls_per_step": 1.0,
+          "share": 0.003
+        },
+        {
+          "name": "void sglang::qsa_index_q_prep_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexQPrepParams)",
+          "category": "other",
+          "ms_per_step": 0.06,
+          "calls_per_step": 10.2,
+          "share": 0.003
+        },
+        {
+          "name": "void sglang::act_and_mul_kernel<__nv_bfloat16, (sglang::ActivationKind)0, true, true, false, false, false, false, false>(sglang::ActivationParams)",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.06,
+          "calls_per_step": 40.9,
+          "share": 0.003
+        },
+        {
+          "name": "memcpy32_post",
+          "category": "copy / memset",
+          "ms_per_step": 0.056,
+          "calls_per_step": 40.9,
+          "share": 0.002
+        },
+        {
+          "name": "void sglang::qsa_index_k_compress_kernel<__nv_bfloat16, __nv_bfloat16, 128, true, true>(sglang::QsaIndexKCompressParams)",
+          "category": "other",
+          "ms_per_step": 0.055,
+          "calls_per_step": 10.2,
+          "share": 0.002
+        },
+        {
+          "name": "_qwen4_short_conv_state_kernel",
+          "category": "other",
+          "ms_per_step": 0.053,
+          "calls_per_step": 1.0,
+          "share": 0.002
+        },
+        {
+          "name": "void sglang::argmax_kernel<float, long, true>(sglang::ArgMaxParams)",
+          "category": "sampling / logits",
+          "ms_per_step": 0.052,
+          "calls_per_step": 1.0,
+          "share": 0.002
+        },
+        {
+          "name": "_rope_tail_fake_quant_fp4_kernel",
+          "category": "quant",
+          "ms_per_step": 0.037,
+          "calls_per_step": 20.4,
+          "share": 0.002
+        },
+        {
+          "name": "kernel_kernel",
+          "category": "other",
+          "ms_per_step": 0.029,
+          "calls_per_step": 10.2,
+          "share": 0.001
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::opera",
+          "category": "copy / memset",
+          "ms_per_step": 0.028,
+          "calls_per_step": 10.2,
+          "share": 0.001
+        },
+        {
+          "name": "_expand_qsa_block_indices_kernel",
+          "category": "other",
+          "ms_per_step": 0.025,
+          "calls_per_step": 10.2,
+          "share": 0.001
+        },
+        {
+          "name": "_fused_sigmoid_mul_kernel",
+          "category": "norm / act / rope",
+          "ms_per_step": 0.025,
+          "calls_per_step": 10.2,
+          "share": 0.001
+        },
+        {
+          "name": "track_mamba_state_if_needed_kernel",
+          "category": "gdn / linear attn",
+          "ms_per_step": 0.022,
+          "calls_per_step": 1.0,
+          "share": 0.001
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel_generic<c10::BFloat16, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch",
+          "category": "other",
+          "ms_per_step": 0.021,
+          "calls_per_step": 1.0,
+          "share": 0.001
+        },
+        {
+          "name": "void sglang::fast_topk_detail::fast_topk_kernel<512, true>(sglang::fast_topk_detail::FastTopKParams)",
+          "category": "sparse indexer",
+          "ms_per_step": 0.021,
+          "calls_per_step": 10.2,
+          "share": 0.001
+        },
+        {
+          "name": "void sglang::store_kvcache_kernel<1024l, 1024l, 64u, true, long>(sglang::StoreKVCacheParams)",
+          "category": "other",
+          "ms_per_step": 0.017,
+          "calls_per_step": 10.2,
+          "share": 0.001
+        },
+        {
+          "name": "_fa2_valid_counts",
+          "category": "other",
+          "ms_per_step": 0.016,
+          "calls_per_step": 10.2,
+          "share": 0.001
+        },
+        {
+          "name": "_fa2_prefix_sum",
+          "category": "other",
+          "ms_per_step": 0.012,
+          "calls_per_step": 10.2,
+          "share": 0.001
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_put_kernel_impl<at::native::OpaqueType<8> >(at::TensorIterator&",
+          "category": "copy / memset",
+          "ms_per_step": 0.011,
+          "calls_per_step": 4.1,
+          "share": 0.0
+        },
+        {
+          "name": "alloc_decode_kernel",
+          "category": "other",
+          "ms_per_step": 0.01,
+          "calls_per_step": 1.0,
+          "share": 0.0
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native",
+          "category": "copy / memset",
+          "ms_per_step": 0.01,
+          "calls_per_step": 2.0,
+          "share": 0.0
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul>, false>(int, at::native::CUDAFunctorOnSelf_add",
+          "category": "copy / memset",
+          "ms_per_step": 0.01,
+          "calls_per_step": 4.1,
+          "share": 0.0
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&",
+          "category": "copy / memset",
+          "ms_per_step": 0.007,
+          "calls_per_step": 2.0,
+          "share": 0.0
+        }
+      ]
+    }
+  }
+}

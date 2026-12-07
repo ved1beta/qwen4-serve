@@ -1,0 +1,22 @@
+{
+  "cmd": [
+    "vllm",
+    "serve",
+    "Qwen/Qwen4-35B-A3B-FP8",
+    "--trust-remote-code",
+    "--tensor-parallel-size",
+    "1",
+    "--reasoning-parser",
+    "qwen4",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000"
+  ],
+  "engine": "vllm",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "tag": "vllm-default",
+  "image": "vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "patches": [],
+  "env": {}
+}

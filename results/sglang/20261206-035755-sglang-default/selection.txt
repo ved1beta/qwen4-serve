@@ -1,0 +1,78 @@
+Example: sglang serve --model-path <model> [options]
+[2026-12-06 03:58:37] Setting page size to 64 for compressed QSA (full//ratio compressed addressing).
+[2026-12-06 03:58:37] Attention backend not specified. Use fa3 backend by default.
+ne, 'shortest_prefill_budget_min_ratio': None, 'shortest_prefill_budget_doubling_chunks': None, 'inkling2_loop_num_passes': None, 'inkling2_loop_share_cache': False, 'inkling2_tool_call_author_name_mode': None, 'enable_dp_attention': False}
+/sgl-workspace/sglang/python/sglang/srt/hf_transformers/tokenizer.py:434: UserWarning: Using a slow tokenizer. This might cause a significant slowdown. Consider using a fast tokenizer instead.
+[2026-12-06 03:59:01] No chat template found, using 'openai' content format for the Qwen4 tokenizer
+[2026-12-06 03:59:03 PID76] Memory baseline taken. mem usage=0.00 GB
+[2026-12-06 03:59:03 PID76] Detected fp8 checkpoint.
+[2026-12-06 03:59:03 PID76] Multimodal attention backend not set. Use fa3.
+[2026-12-06 03:59:03 PID76] Using fa3 as multimodal attention backend.
+[2026-12-06 03:59:06 PID76] using attn output gate!
+[2026-12-06 03:59:12 PID76] Found local HF snapshot for Qwen/Qwen4-35B-A3B-FP8 at /hf/hub/models--Qwen--Qwen4-35B-A3B-FP8/snapshots/4d35041fcd017a5608bd83bb65388757919d029c; skipping download.
+Multi-thread loading shards:   0% Completed | 0/33 [00:00<?, ?it/s]
+Multi-thread loading shards:   3% Completed | 1/33 [00:01<00:48,  1.52s/it]
+Multi-thread loading shards:   6% Completed | 2/33 [00:02<00:36,  1.17s/it]
+Multi-thread loading shards:   9% Completed | 3/33 [00:03<00:32,  1.09s/it]
+Multi-thread loading shards:  12% Completed | 4/33 [00:04<00:29,  1.02s/it]
+Multi-thread loading shards:  15% Completed | 5/33 [00:05<00:27,  1.00it/s]
+Multi-thread loading shards:  18% Completed | 6/33 [00:06<00:26,  1.02it/s]
+Multi-thread loading shards:  21% Completed | 7/33 [00:07<00:24,  1.05it/s]
+Multi-thread loading shards:  24% Completed | 8/33 [00:08<00:23,  1.04it/s]
+Multi-thread loading shards:  27% Completed | 9/33 [00:09<00:22,  1.06it/s]
+Multi-thread loading shards:  30% Completed | 10/33 [00:09<00:21,  1.06it/s]
+Multi-thread loading shards:  33% Completed | 11/33 [00:11<00:22,  1.04s/it]
+Multi-thread loading shards:  36% Completed | 12/33 [00:12<00:24,  1.16s/it]
+Multi-thread loading shards:  39% Completed | 13/33 [00:14<00:24,  1.22s/it]
+Multi-thread loading shards:  42% Completed | 14/33 [00:15<00:23,  1.22s/it]
+Multi-thread loading shards:  45% Completed | 15/33 [00:16<00:22,  1.22s/it]
+Multi-thread loading shards:  48% Completed | 16/33 [00:21<00:39,  2.32s/it]
+Multi-thread loading shards:  52% Completed | 17/33 [00:22<00:32,  2.02s/it]
+Multi-thread loading shards:  55% Completed | 18/33 [00:24<00:27,  1.81s/it]
+Multi-thread loading shards:  58% Completed | 19/33 [00:25<00:22,  1.64s/it]
+Multi-thread loading shards:  61% Completed | 20/33 [00:26<00:20,  1.55s/it]
+Multi-thread loading shards:  64% Completed | 21/33 [00:27<00:17,  1.44s/it]
+Multi-thread loading shards:  67% Completed | 22/33 [00:28<00:15,  1.38s/it]
+Multi-thread loading shards:  70% Completed | 23/33 [00:30<00:13,  1.30s/it]
+Multi-thread loading shards:  73% Completed | 24/33 [00:31<00:11,  1.23s/it]
+Multi-thread loading shards:  76% Completed | 25/33 [00:31<00:08,  1.05s/it]
+Multi-thread loading shards:  79% Completed | 26/33 [00:32<00:06,  1.05it/s]
+Multi-thread loading shards:  82% Completed | 27/33 [00:33<00:04,  1.21it/s]
+Multi-thread loading shards:  85% Completed | 28/33 [00:33<00:03,  1.35it/s]
+Multi-thread loading shards:  88% Completed | 29/33 [00:34<00:02,  1.46it/s]
+Multi-thread loading shards:  91% Completed | 30/33 [00:34<00:01,  1.53it/s]
+Multi-thread loading shards:  94% Completed | 31/33 [00:35<00:01,  1.71it/s]
+Multi-thread loading shards:  97% Completed | 32/33 [00:36<00:00,  1.31it/s]
+Multi-thread loading shards: 100% Completed | 33/33 [00:36<00:00,  1.51it/s]
+Multi-thread loading shards: 100% Completed | 33/33 [00:36<00:00,  1.11s/it]
+[2026-12-06 03:59:50 PID76] Load weight end. elapsed=46.70 s, type=Qwen4ExpForConditionalGeneration, quant=fp8, avail mem=102.48 GB, mem usage=36.64 GB.
+ng_requests is capped to 125 by the mamba state cache (max_mamba_cache_size=625, 5 state slots per request). To raise it: increase --mamba-full-memory-ratio or --max-mamba-cache-size, or halve the state size with --mamba-ssm-dtype bfloat16.
+[2026-12-06 03:59:51 PID76] Mamba Cache is allocated. max_mamba_cache_size: 625, conv_state size: 0.86GB, ssm_state size: 36.68GB
+[2026-12-06 03:59:52 PID76] Warmed fused Mamba slot copy kernel in 528.694 ms
+[2026-12-06 03:59:52 PID76] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 2121792, K size: 20.24 GB, V size: 20.24 GB
+[2026-12-06 03:59:52 PID76] QSA compressed indexer cache dtype: torch.bfloat16 (pending ring torch.bfloat16)
+[2026-12-06 03:59:52 PID76] Memory pool end. avail mem=22.45 GB
+[2026-12-06 03:59:52 PID76] FlashInfer GDN kernels loaded successfully
+[2026-12-06 03:59:52 PID76] Defaulting SM90 GDN prefill backend to FlashInfer.
+[2026-12-06 03:59:52 PID76] Linear attention kernel backend: decode=triton, prefill=flashinfer, verify=triton
+[2026-12-06 03:59:52 PID76] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-06 03:59:52 PID76] Using FlashInfer GDN kernels
+[2026-12-06 03:59:52 PID76] GDN kernel dispatcher: decode=TritonGDNKernel, extend=FlashInferGDNKernel, verify=TritonGDNKernel packed_decode=True
+[2026-12-06 03:59:52 PID76] Using QSA for sparse full-attention layers.
+[2026-12-06 04:00:12 PID76] Prewarmed FlashInfer GDN prefill with 6 runs in 20.1 s.
+208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4608, 5120, 5632, 6144, 6656, 7168, 7680, 8192], avail mem=22.34 GB
+and use MoE kernel config from /sgl-workspace/sglang/python/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_6_0/E=256,N=512,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json. Performance might be sub-optimal!
+se MoE kernel config from /sgl-workspace/sglang/python/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_6_0/E=256,N=512,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128]_down.json. Performance might be sub-optimal!
+[2026-12-06 04:00:43 PID76] Down MoE TMA is enabled (USE_TMA=true in the down-projection config).
+[2026-12-06 04:01:40 PID76] Capture target prefill CUDA graph end. elapsed=88.04 s, mem usage=3.92 GB, avail mem=18.42 GB.
+[2026-12-06 04:01:40 PID76] Capture target decode CUDA graph begin. backend=full, num_tokens_per_req=1, avail mem=18.42 GB
+Capturing batches (bs=125 avail_mem=18.42 GB):   0%|          | 0/20 [00:00<?, ?it/s][2026-12-06 04:01:40 PID76] Using fused GDN decode QKVZ/BA unpack + indexed Conv1D.
+[2026-12-06 04:01:54 PID76] Capture target decode CUDA graph end. bs=[1, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 125], elapsed=13.31 s, mem usage=0.61 GB, avail mem=17.81 GB.
+[2026-12-06 04:01:54 PID76] max_total_num_tokens=2121792, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=125, context_len=1048576, available_gpu_mem=17.81 GB
+[2026-12-06 04:01:54 PID76] Init Unified Radix Cache. Components: (<ComponentType.FULL: 0>, <ComponentType.MAMBA: 2>). Tree Core: RustUnifiedTreeCore
+[2026-12-06 04:01:54 PID76] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=True hicache_attached=False
+[2026-12-06 04:01:54] Using default chat sampling params from model generation config: {'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}
+[2026-12-06 04:01:54] INFO:     Application startup complete.
+[2026-12-06 04:01:55] Qwen4VLProcessor() got both `input_ids` and `text`; using `input_ids` (the anti-injection path) and ignoring `text`.
+[2026-12-06 04:02:08 PID76] Prefill batch, #new-seq: 1, #new-token: 92, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 6.29
+[2026-12-06 04:02:10 PID76] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 0.74

@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+results/**/trace.json*
+results/**/trace-*.json.gz
+.DS_Store

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Project-scoped Modal wrapper: pins the image builder so add_python gives a current CPython 3.12 patch (BREAK-003),
+# without changing the workspace-wide setting used by other projects.
+export MODAL_IMAGE_BUILDER_VERSION=2025.06
+exec modal "$@"

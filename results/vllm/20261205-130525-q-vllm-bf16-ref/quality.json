@@ -1,0 +1,52 @@
+{
+  "engine": "vllm",
+  "model": "Qwen/Qwen4-35B-A3B",
+  "extra": "",
+  "tag": "q-vllm-bf16-ref",
+  "startup_s": 306.23359084129333,
+  "sanity": [
+    {
+      "prompt": "What is 17 times 24? Reply with just the number.",
+      "thinking": false,
+      "content": "408",
+      "reasoning_chars": 0,
+      "pass": true
+    },
+    {
+      "prompt": "What is the capital of Australia? One word.",
+      "thinking": false,
+      "content": "Canberra",
+      "reasoning_chars": 0,
+      "pass": true
+    },
+    {
+      "prompt": "If a train leaves at 3:40 pm and the trip takes 2 hours 35 minutes, when does it arrive?",
+      "thinking": true,
+      "content": "**6:15 pm**\n\nHere's the breakdown:\n- Start: 3:40 pm\n- Add 2 hours \u2192 5:40 pm\n- Add 35 minutes \u2192 6:15 pm\n\n(A handy trick: add 20 minutes to 5:40 to reach 6:00, then the remaining 15 minutes gets you to 6:15.)",
+      "reasoning_chars": 134,
+      "pass": true
+    }
+  ],
+  "gsm8k": {
+    "n": 1319,
+    "accuracy": 0.9575,
+    "unparsed": 0
+  },
+  "needle": {
+    "n": 20,
+    "accuracy": 1.0,
+    "by_depth": {
+      "0.05": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.95": 1.0
+    },
+    "prompt_tokens_mean": 31828
+  },
+  "fallbacks": [
+    " there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning."
+  ],
+  "skipped": [],
+  "est_cost_usd": 0.745
+}

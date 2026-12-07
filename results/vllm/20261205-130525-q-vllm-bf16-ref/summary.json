@@ -1,0 +1,30 @@
+{
+  "engine": "vllm",
+  "tag": "q-vllm-bf16-ref",
+  "kind": "quality",
+  "valid": false,
+  "startup_s": 306.23359084129333,
+  "gsm8k": {
+    "n": 1319,
+    "accuracy": 0.9575,
+    "unparsed": 0
+  },
+  "needle": {
+    "n": 20,
+    "accuracy": 1.0,
+    "by_depth": {
+      "0.05": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.95": 1.0
+    },
+    "prompt_tokens_mean": 31828
+  },
+  "curve": [],
+  "best": null,
+  "kernel_provenance": [
+    " there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning."
+  ],
+  "est_cost_usd_at_bench_end": 0.745
+}

@@ -1,0 +1,225 @@
+(APIServer pid=41) INFO 12-05 17:17:46 [startup.py:38]   █▄█▀ █     █     █     █  model   Qwen/Qwen4-35B-A3B-FP8
+1) INFO 12-05 17:17:46 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen4-35B-A3B-FP8', 'host': '127.0.0.1', 'model': 'Qwen/Qwen4-35B-A3B-FP8', 'trust_remote_code': True, 'reasoning_parser': 'qwen4', 'max_num_batched_tokens': 2048}
+ 17:17:46 [arg_utils.py:933] HF_HUB_OFFLINE is True, replace model_id [Qwen/Qwen4-35B-A3B-FP8] to model_path [/__modal/volumes/vo-tU0IJIx44SBAVr8W2fgpNa/hub/models--Qwen--Qwen4-35B-A3B-FP8/snapshots/4d35041fcd017a5608bd83bb65388757919d029c]
+(APIServer pid=41) INFO 12-05 17:17:46 [model.py:789] Resolved architecture: Qwen4MoeForConditionalGeneration
+(APIServer pid=41) INFO 12-05 17:17:46 [model.py:846] Defaulting to tokenizer_mode='qwen4' for Qwen4MoeForConditionalGeneration
+(APIServer pid=41) INFO 12-05 17:17:46 [model.py:2407] Using max model len 1048576
+(APIServer pid=41) WARNING 12-05 17:17:48 [registry.py:295] Using a slow tokenizer. This might cause a significant slowdown. Consider using a fast tokenizer instead.
+ue, disk_offload=False, embedding_across_dp=False, dp_shared_memory=False, use_thp=False, peer_group_size=0, peer_group_transport='nvlink', peer_group_fetch='sync', peer_group_rdma_inflight=8, peer_group_thp_dir=None, peer_group_store=None)
+(APIServer pid=41) INFO 12-05 17:17:48 [vllm.py:924] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+ that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+(APIServer pid=41) INFO 12-05 17:17:54 [base.py:334] Multi-modal warmup completed in 2.646s
+tep5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=64) INFO 12-05 17:18:01 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_98c8e063e24d4badb0fd3642e67d6a43 backend=nccl
+(EngineCore pid=64) WARNING 12-05 17:18:05 [registry.py:295] Using a slow tokenizer. This might cause a significant slowdown. Consider using a fast tokenizer instead.
+(EngineCore pid=64) INFO 12-05 17:18:06 [qwen_gdn_linear_attn.py:405] Using FlashInfer GDN prefill kernel (requested=auto, head_k_dim=128).
+(EngineCore pid=64) WARNING 12-05 17:18:06 [qwen_gdn_linear_attn.py:412] FlashInfer GDN prefill is JIT-compiled; first run may take a while. Set --gdn-prefill-backend triton to skip JIT.
+2] Initialized PLE embedding language_model.model.layers.1.ple.ple_embedding.ngram_embedding: quantization_config=Fp8Config, quantization_method=Qwen4ExpPLEFp8EmbeddingMethod, weight_dtype=torch.float8_e4m3fn, weight_device=cpu, pinned=True
+(EngineCore pid=64) WARNING 12-05 17:18:14 [compilation.py:1530] Op 'quant_fp8' not present in model, enabling with '+quant_fp8' has no effect
+Loading safetensors checkpoint shards:   0% Completed | 0/33 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:   3% Completed | 1/33 [00:00<00:22,  1.45it/s]
+Loading safetensors checkpoint shards:   6% Completed | 2/33 [00:01<00:20,  1.51it/s]
+Loading safetensors checkpoint shards:   9% Completed | 3/33 [00:01<00:19,  1.53it/s]
+Loading safetensors checkpoint shards:  12% Completed | 4/33 [00:02<00:19,  1.51it/s]
+Loading safetensors checkpoint shards:  15% Completed | 5/33 [00:03<00:18,  1.49it/s]
+Loading safetensors checkpoint shards:  18% Completed | 6/33 [00:04<00:18,  1.48it/s]
+Loading safetensors checkpoint shards:  21% Completed | 7/33 [00:04<00:17,  1.46it/s]
+Loading safetensors checkpoint shards:  24% Completed | 8/33 [00:05<00:17,  1.42it/s]
+Loading safetensors checkpoint shards:  27% Completed | 9/33 [00:06<00:17,  1.40it/s]
+Loading safetensors checkpoint shards:  30% Completed | 10/33 [00:06<00:15,  1.45it/s]
+Loading safetensors checkpoint shards:  33% Completed | 11/33 [00:07<00:16,  1.33it/s]
+Loading safetensors checkpoint shards:  36% Completed | 12/33 [00:09<00:19,  1.09it/s]
+Loading safetensors checkpoint shards:  39% Completed | 13/33 [00:10<00:20,  1.00s/it]
+Loading safetensors checkpoint shards:  42% Completed | 14/33 [00:11<00:19,  1.05s/it]
+Loading safetensors checkpoint shards:  45% Completed | 15/33 [00:12<00:19,  1.07s/it]
+Loading safetensors checkpoint shards:  48% Completed | 16/33 [00:13<00:18,  1.10s/it]
+Loading safetensors checkpoint shards:  52% Completed | 17/33 [00:14<00:17,  1.11s/it]
+Loading safetensors checkpoint shards:  55% Completed | 18/33 [00:15<00:16,  1.12s/it]
+Loading safetensors checkpoint shards:  58% Completed | 19/33 [00:17<00:15,  1.13s/it]
+Loading safetensors checkpoint shards:  61% Completed | 20/33 [00:18<00:14,  1.13s/it]
+Loading safetensors checkpoint shards:  64% Completed | 21/33 [00:19<00:13,  1.12s/it]
+Loading safetensors checkpoint shards:  67% Completed | 22/33 [00:20<00:12,  1.12s/it]
+Loading safetensors checkpoint shards:  70% Completed | 23/33 [00:21<00:11,  1.13s/it]
+Loading safetensors checkpoint shards:  73% Completed | 24/33 [00:22<00:10,  1.12s/it]
+Loading safetensors checkpoint shards:  76% Completed | 25/33 [00:23<00:09,  1.13s/it]
+Loading safetensors checkpoint shards:  79% Completed | 26/33 [00:24<00:07,  1.13s/it]
+Loading safetensors checkpoint shards:  82% Completed | 27/33 [00:26<00:06,  1.14s/it]
+Loading safetensors checkpoint shards:  85% Completed | 28/33 [00:27<00:05,  1.12s/it]
+Loading safetensors checkpoint shards:  88% Completed | 29/33 [00:28<00:04,  1.11s/it]
+Loading safetensors checkpoint shards:  91% Completed | 30/33 [00:29<00:03,  1.11s/it]
+Loading safetensors checkpoint shards:  94% Completed | 31/33 [00:30<00:02,  1.16s/it]
+Loading safetensors checkpoint shards:  97% Completed | 32/33 [00:32<00:01,  1.39s/it]
+Loading safetensors checkpoint shards: 100% Completed | 33/33 [00:33<00:00,  1.28s/it]
+Loading safetensors checkpoint shards: 100% Completed | 33/33 [00:33<00:00,  1.02s/it]
+(EngineCore pid=64) INFO 12-05 17:18:48 [base.py:314] Using MoEPrepareAndFinalizeNoDPEPModular
+ngineCore pid=64) INFO 12-05 17:18:48 [utils.py:418] Backends selected for Qwen4ExpForConditionalGeneration (/__modal/volumes/vo-tU0IJIx44SBAVr8W2fgpNa/hub/models--Qwen--Qwen4-35B-A3B-FP8/snapshots/4d35041fcd017a5608bd83bb65388757919d029c):
+(EngineCore pid=64) INFO 12-05 17:18:48 [utils.py:418]   layer     | count | backend                                          | modules
+(EngineCore pid=64) INFO 12-05 17:18:48 [utils.py:418]   attention |    27 | FLASH_ATTN                                       | visual.blocks.[0-26].attn.attn
+(EngineCore pid=64) INFO 12-05 17:18:48 [utils.py:418]   attention |     1 | PLE_SHORT_CONV_ATTN                              | language_model.model.layers.[1].ple
+(EngineCore pid=64) INFO 12-05 17:18:48 [utils.py:418]   attention |    10 | QWEN4_EXP_QSA_TRITON                             | language_model.model.layers.[3-39 (10)].self_attn
+(EngineCore pid=64) INFO 12-05 17:18:48 [utils.py:418]   attention |    20 | QWEN4_EXP_QSA_INDEXER                            | language_model.model.layers.[3-39 (10)].self_attn.indexer.{raw_key_cache,compressed_key_cache}
+ix_weight_up}, language_model.model.layers.[1].ple.kv_proj, language_model.model.layers.[3-39 (10)].self_attn.{qkv_proj,o_proj}, language_model.model.hyper_connection_mixer.{input_mix_weight_down,input_mix_weight_up}, language_model.lm_head
+(EngineCore pid=64) INFO 12-05 17:18:48 [utils.py:418]   linear    |     1 | Qwen4ExpPLEFp8EmbeddingMethod                    | language_model.model.layers.[1].ple.ple_embedding.ngram_embedding
+(EngineCore pid=64) INFO 12-05 17:18:48 [utils.py:418]   moe       |    40 | TritonExperts [w=float8_e4m3fn, a=float8_e4m3fn] | language_model.model.layers.[0-39].mlp.experts.routed_experts
+(EngineCore pid=64) INFO 12-05 17:18:48 [model_runner.py:462] Model loading took 36.27 GiB memory and 44.100106 seconds
+(EngineCore pid=64) INFO 12-05 17:18:54 [topk_topp_sampler.py:132] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=64) INFO 12-05 17:18:54 [interface.py:1195] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=64) INFO 12-05 17:18:54 [interface.py:1222] Padding mamba page size by 3.82% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=64) INFO 12-05 17:18:54 [utils.py:428] Using BLNHC KV cache layout.
+(EngineCore pid=64) INFO 12-05 17:18:59 [encoder_runner.py:155] Encoder cache can hold 16384 tokens of image embeddings across requests (0.06 GiB, taken from the KV cache).
+(EngineCore pid=64) INFO 12-05 17:19:01 [deep_gemm.py:274] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(EngineCore pid=64) INFO 12-05 17:19:01 [deep_gemm.py:301] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+(EngineCore pid=64) INFO 12-05 17:19:01 [deep_gemm.py:213] DeepGEMM E8M0 enabled on current platform.
+FO 12-05 17:19:01 [fused_moe.py:1336] Using configuration from /usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128,128].json for MoE layer.
+-05 17:19:01 [fused_moe.py:1336] Using configuration from /usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128,128]_down.json for MoE layer.
+(EngineCore pid=64) INFO 12-05 17:19:07 [gpu_worker.py:862] Available KV cache memory: 98.71 GiB
+(EngineCore pid=64) INFO 12-05 17:19:07 [kv_cache_utils.py:908] kv cache group sizes (1088, 1088, 1088, 1088, 4, 1088)
+(EngineCore pid=64) INFO 12-05 17:19:07 [kernel_warmup.py:298] JIT kernel warmup starting.
+JIT kernel warmup (2 compile keys):   0%|          | 0/1 [00:00<?, ?kernel/s]
+JIT kernel warmup (2 compile keys): 100%|██████████| 1/1 [00:00<00:00,  1.40kernel/s, HcUpGateMixSmallMKernel (2 keys)]
+(EngineCore pid=64) INFO 12-05 17:19:07 [kernel_warmup.py:308] JIT kernel warmup finished in 0.72s.
+(EngineCore pid=64) INFO 12-05 17:19:07 [qwen_triton_warmup.py:408] Warming up Qwen GDN Triton kernels for model_type=qwen4_exp_text.
+(EngineCore pid=64) INFO 12-05 17:19:11 [qwen_vl_triton_warmup.py:57] Warmed position embedding and vision rotary kernels on grids=[(1, 16, 16), (1, 16, 2), (1, 2, 16), (1, 2, 2)].
+(EngineCore pid=64) INFO 12-05 17:19:11 [qwen_vl_triton_warmup.py:102] Warmed M-RoPE Triton kernels.
+(EngineCore pid=64) INFO 12-05 17:19:12 [qwen4_exp_qsa_warmup.py:67] Warmed up Qwen4Exp QSA decode kernels: ((1, 1), (1, 2), (1, 4), (1, 8), (1, 32)).
+(EngineCore pid=64) INFO 12-05 17:19:14 [qwen4_exp_qsa_warmup.py:112] Warmed up Qwen4Exp QSA sparse attention kernels: ((32, 1, 1), (32, 4, 1), (32, 8, 1), (32, 16, 1), (64, 1, 2), (64, 33, 2)).
+(EngineCore pid=64) INFO 12-05 17:19:14 [kernel_warmup.py:165] Warming up ll_bf16 router GEMM kernels for shapes: ((2048, 256),).
+Compiling CuTeDSL kernels:   0%|          | 0/6 [00:00<?, ?it/s]
+Compiling CuTeDSL kernels:  17%|█▋        | 1/6 [00:00<00:01,  2.99it/s]
+Compiling CuTeDSL kernels:  33%|███▎      | 2/6 [00:00<00:01,  2.50it/s]
+Compiling CuTeDSL kernels:  50%|█████     | 3/6 [00:01<00:01,  2.51it/s]
+Compiling CuTeDSL kernels:  67%|██████▋   | 4/6 [00:01<00:00,  2.53it/s]
+Compiling CuTeDSL kernels:  83%|████████▎ | 5/6 [00:01<00:00,  2.55it/s]
+Compiling CuTeDSL kernels: 100%|██████████| 6/6 [00:02<00:00,  2.92it/s]
+Compiling CuTeDSL kernels: 100%|██████████| 6/6 [00:02<00:00,  2.73it/s]
+(EngineCore pid=64) INFO 12-05 17:19:18 [kernel_warmup.py:650] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(EngineCore pid=64) INFO 12-05 17:19:18 [kernel_warmup.py:663] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2026-12-05 17:19:18,210 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+:19:18,520 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/root/jit/flashinfer/.cache/flashinfer/autotune/v2/1546d83f93d84aa9', hits=0, misses=0)
+2026-12-05 17:19:20,217 - INFO - autotune_cache.py:664 - flashinfer.jit: [Autotuner]: Preloaded 21/21 managed cache entries into memory
+(EngineCore pid=64) INFO 12-05 17:19:20 [kernel_warmup.py:548] Running FlashInfer autotune with 2048 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048).
+2026-12-05 17:19:22,311 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=64) INFO 12-05 17:19:32 [breakable_cudagraph.py:302] Breakable CUDA graph enabled
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:28,  1.75it/s]
+Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:23,  2.12it/s]
+Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:01<00:17,  2.69it/s]
+Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:01<00:14,  3.24it/s]
+Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:01<00:13,  3.50it/s]
+Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:01<00:12,  3.51it/s]
+Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:02<00:11,  3.71it/s]
+Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:02<00:11,  3.63it/s]
+Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:02<00:14,  2.95it/s]
+Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:03<00:12,  3.31it/s]
+Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:03<00:11,  3.44it/s]
+Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:03<00:11,  3.53it/s]
+Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:03<00:10,  3.60it/s]
+Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:04<00:09,  3.82it/s]
+Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:04<00:09,  3.66it/s]
+Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:04<00:09,  3.79it/s]
+Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:05<00:09,  3.64it/s]
+Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:05<00:08,  3.74it/s]
+Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:05<00:08,  3.82it/s]
+Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:05<00:07,  3.90it/s]
+Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:06<00:07,  3.93it/s]
+Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:06<00:07,  3.81it/s]
+Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:06<00:07,  3.65it/s]
+Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:06<00:07,  3.77it/s]
+Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:07<00:08,  3.09it/s]
+Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:07<00:07,  3.28it/s]
+Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:07<00:07,  3.32it/s]
+Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:08<00:06,  3.50it/s]
+Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:08<00:06,  3.46it/s]
+Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:08<00:05,  3.55it/s]
+Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:08<00:05,  3.69it/s]
+Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:09<00:04,  3.85it/s]
+Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:09<00:04,  3.84it/s]
+Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:09<00:04,  3.75it/s]
+Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:10<00:05,  2.95it/s]
+Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:10<00:04,  3.07it/s]
+Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:10<00:04,  3.22it/s]
+Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:11<00:03,  3.50it/s]
+Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:11<00:03,  3.64it/s]
+Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:11<00:02,  3.83it/s]
+Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:11<00:02,  3.80it/s]
+Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:12<00:02,  3.83it/s]
+Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:12<00:02,  2.67it/s]
+Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:12<00:02,  3.04it/s]
+Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:13<00:02,  2.29it/s]
+Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:14<00:03,  1.66it/s]
+Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:15<00:02,  1.65it/s]
+Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:15<00:01,  1.77it/s]
+Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:16<00:01,  1.43it/s]
+Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:16<00:00,  1.82it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:17<00:00,  2.22it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:17<00:00,  2.98it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/51 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):   2%|▏         | 1/51 [00:00<00:11,  4.31it/s]
+Capturing CUDA graphs (FULL):   4%|▍         | 2/51 [00:00<00:11,  4.29it/s]
+Capturing CUDA graphs (FULL):   6%|▌         | 3/51 [00:00<00:12,  3.76it/s]
+Capturing CUDA graphs (FULL):   8%|▊         | 4/51 [00:01<00:12,  3.85it/s]
+Capturing CUDA graphs (FULL):  10%|▉         | 5/51 [00:01<00:11,  3.93it/s]
+Capturing CUDA graphs (FULL):  12%|█▏        | 6/51 [00:01<00:12,  3.72it/s]
+Capturing CUDA graphs (FULL):  14%|█▎        | 7/51 [00:01<00:11,  3.88it/s]
+Capturing CUDA graphs (FULL):  16%|█▌        | 8/51 [00:02<00:10,  3.93it/s]
+Capturing CUDA graphs (FULL):  18%|█▊        | 9/51 [00:02<00:10,  4.11it/s]
+Capturing CUDA graphs (FULL):  20%|█▉        | 10/51 [00:02<00:10,  4.08it/s]
+Capturing CUDA graphs (FULL):  22%|██▏       | 11/51 [00:02<00:09,  4.10it/s]
+Capturing CUDA graphs (FULL):  24%|██▎       | 12/51 [00:03<00:09,  4.08it/s]
+Capturing CUDA graphs (FULL):  25%|██▌       | 13/51 [00:03<00:09,  3.80it/s]
+Capturing CUDA graphs (FULL):  27%|██▋       | 14/51 [00:03<00:09,  3.84it/s]
+Capturing CUDA graphs (FULL):  29%|██▉       | 15/51 [00:03<00:09,  3.95it/s]
+Capturing CUDA graphs (FULL):  31%|███▏      | 16/51 [00:04<00:08,  4.03it/s]
+Capturing CUDA graphs (FULL):  33%|███▎      | 17/51 [00:04<00:08,  4.12it/s]
+Capturing CUDA graphs (FULL):  35%|███▌      | 18/51 [00:04<00:08,  3.98it/s]
+Capturing CUDA graphs (FULL):  37%|███▋      | 19/51 [00:04<00:09,  3.36it/s]
+Capturing CUDA graphs (FULL):  39%|███▉      | 20/51 [00:05<00:09,  3.36it/s]
+Capturing CUDA graphs (FULL):  41%|████      | 21/51 [00:05<00:09,  3.22it/s]
+Capturing CUDA graphs (FULL):  43%|████▎     | 22/51 [00:05<00:09,  3.18it/s]
+Capturing CUDA graphs (FULL):  45%|████▌     | 23/51 [00:06<00:08,  3.42it/s]
+Capturing CUDA graphs (FULL):  47%|████▋     | 24/51 [00:06<00:07,  3.67it/s]
+Capturing CUDA graphs (FULL):  49%|████▉     | 25/51 [00:06<00:07,  3.70it/s]
+Capturing CUDA graphs (FULL):  51%|█████     | 26/51 [00:06<00:06,  3.59it/s]
+Capturing CUDA graphs (FULL):  53%|█████▎    | 27/51 [00:07<00:06,  3.66it/s]
+Capturing CUDA graphs (FULL):  55%|█████▍    | 28/51 [00:07<00:06,  3.38it/s]
+Capturing CUDA graphs (FULL):  57%|█████▋    | 29/51 [00:07<00:06,  3.41it/s]
+Capturing CUDA graphs (FULL):  59%|█████▉    | 30/51 [00:08<00:06,  3.47it/s]
+Capturing CUDA graphs (FULL):  61%|██████    | 31/51 [00:08<00:05,  3.74it/s]
+Capturing CUDA graphs (FULL):  63%|██████▎   | 32/51 [00:08<00:05,  3.70it/s]
+Capturing CUDA graphs (FULL):  65%|██████▍   | 33/51 [00:08<00:05,  3.35it/s]
+Capturing CUDA graphs (FULL):  67%|██████▋   | 34/51 [00:09<00:04,  3.50it/s]
+Capturing CUDA graphs (FULL):  69%|██████▊   | 35/51 [00:09<00:04,  3.45it/s]
+Capturing CUDA graphs (FULL):  71%|███████   | 36/51 [00:09<00:04,  3.58it/s]
+Capturing CUDA graphs (FULL):  73%|███████▎  | 37/51 [00:10<00:03,  3.77it/s]
+Capturing CUDA graphs (FULL):  75%|███████▍  | 38/51 [00:10<00:03,  3.74it/s]
+Capturing CUDA graphs (FULL):  76%|███████▋  | 39/51 [00:10<00:03,  3.79it/s]
+Capturing CUDA graphs (FULL):  78%|███████▊  | 40/51 [00:10<00:02,  3.68it/s]
+Capturing CUDA graphs (FULL):  80%|████████  | 41/51 [00:11<00:02,  3.70it/s]
+Capturing CUDA graphs (FULL):  82%|████████▏ | 42/51 [00:11<00:02,  3.53it/s]
+Capturing CUDA graphs (FULL):  84%|████████▍ | 43/51 [00:11<00:02,  3.68it/s]
+Capturing CUDA graphs (FULL):  86%|████████▋ | 44/51 [00:11<00:01,  3.76it/s]
+Capturing CUDA graphs (FULL):  88%|████████▊ | 45/51 [00:12<00:01,  3.96it/s]
+Capturing CUDA graphs (FULL):  90%|█████████ | 46/51 [00:12<00:01,  4.10it/s]
+Capturing CUDA graphs (FULL):  92%|█████████▏| 47/51 [00:12<00:00,  4.30it/s]
+Capturing CUDA graphs (FULL):  94%|█████████▍| 48/51 [00:12<00:00,  4.21it/s]
+Capturing CUDA graphs (FULL):  96%|█████████▌| 49/51 [00:12<00:00,  4.51it/s]
+Capturing CUDA graphs (FULL):  98%|█████████▊| 50/51 [00:13<00:00,  4.71it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 51/51 [00:13<00:00,  4.70it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 51/51 [00:13<00:00,  3.81it/s]
+ Replace gpu_memory_utilization config with `--kv-cache-memory=104348928512` (97.18 GiB) to fit into requested memory, or `--kv-cache-memory=103593101824` (96.48 GiB) to fully utilize gpu memory. Current kv cache memory in use is 98.71 GiB.
+(EngineCore pid=64) INFO 12-05 17:20:04 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+B committed to the KV cache, 3.39 GiB kept for transient activations (3.39 GiB allocated at peak, 0.73 GiB of torch reservation growth); 4341 KV cache blocks (92.9 GiB) fit within the requested 139.81 GiB. Torch may reserve up to 44.81 GiB.
+(EngineCore pid=64) INFO 12-05 17:20:05 [kv_cache_utils.py:1218] GPU KV cache size: 4,659,026 tokens, Maximum concurrency for 1,048,576 tokens per request: 4.44x
+(EngineCore pid=64) INFO 12-05 17:20:05 [extensible_kv_cache.py:536] Extended KV cache to 4341 blocks (92.90 GiB).
+(EngineCore pid=64) INFO 12-05 17:20:05 [core.py:452] init engine (profile, create kv cache, warmup model) took 71.50 s
+(EngineCore pid=64) INFO 12-05 17:20:06 [vllm.py:924] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+2129] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=41) INFO 12-05 17:20:06 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=41) INFO 12-05 17:20:06 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=41) INFO 12-05 17:20:06 [launcher.py:199] Route: /v1/completions, Methods: POST
+(APIServer pid=41) INFO 12-05 17:20:06 [launcher.py:199] Route: /v1/chat/completions/render, Methods: POST (disabled)
+(APIServer pid=41) INFO 12-05 17:20:06 [launcher.py:199] Route: /v1/completions/render, Methods: POST (disabled)
+(APIServer pid=41) INFO 12-05 17:20:06 [launcher.py:199] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+(APIServer pid=41) INFO 12-05 17:20:06 [launcher.py:199] Route: /v1/completions/derender, Methods: POST (disabled)
+INFO:     Application startup complete.
